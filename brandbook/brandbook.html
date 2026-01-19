@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSPORI | Complete Brand Guidelines</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1446aa;
+            /* Brand Blue */
+            --accent: #56a858;
+            /* Brand Green */
+            --secondary: #56a858;
+            /* Using Green as secondary too, or distinct if needed */
+            --dark: #1A1A1A;
+            --gray: #5A5A5A;
+            --light-gray: #E8E8E8;
+            --light: #F4F7F6;
+            --white: #FFFFFF;
+            --border: #E0E0E0;
+            --sidebar-width: 280px;
+            --success: #56a858;
+            --warning: #FF9800;
+            --error: #F44336;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            display: flex;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Navigation Sidebar */
+        nav {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            padding: 40px 24px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.03);
+        }
+
+        nav h1 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 8px;
+            font-weight: 800;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav .nav-cat {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin: 28px 0 12px 0;
+            display: block;
+            letter-spacing: 1.2px;
+            border-left: 3px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+            display: block;
+            padding: 8px 0 8px 12px;
+            transition: all 0.25s ease;
+            border-radius: 4px;
+            margin-bottom: 2px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+            background: rgba(0, 85, 164, 0.05);
+            padding-left: 16px;
+        }
+
+        nav ul li a.active {
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(0, 85, 164, 0.08);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Content Area */
+        main {
+            margin-left: var(--sidebar-width);
+            width: 100%;
+            padding: 40px;
+            background-color: #fafafa;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: var(--white);
+            padding: 70px 80px;
+            margin-bottom: 60px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Branding Headers */
+        .page-meta {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            text-align: right;
+            color: #AAA;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .topic-num {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        h3:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            height: 20px;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 24px;
+            color: var(--gray);
+            max-width: 700px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 85, 164, 0.05), rgba(233, 30, 99, 0.05));
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* Grids & Visuals */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .logo-box {
+            background: #FDFDFD;
+            border: 1px solid #EEE;
+            padding: 60px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-box:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Table Content */
+        .toc-container {
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .toc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 25px;
+            border-bottom: 1px solid #EEE;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .toc-row:hover {
+            background: rgba(0, 85, 164, 0.03);
+        }
+
+        .toc-row:last-child {
+            border-bottom: none;
+        }
+
+        .toc-num-bold {
+            font-weight: 800;
+            color: var(--primary);
+            width: 60px;
+            font-size: 1.1rem;
+        }
+
+        .toc-title {
+            font-weight: 600;
+            color: var(--dark);
+            flex-grow: 1;
+        }
+
+        .toc-page {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Colors */
+        .color-palette {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .color-item {
+            flex: 1;
+            border: 1px solid #EEE;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .color-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .swatch {
+            height: 180px;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .color-meta {
+            padding: 20px;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .color-meta strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        /* Typography */
+        .typo-sample {
+            border-top: 2px solid var(--light-gray);
+            margin-top: 50px;
+            padding-top: 50px;
+        }
+
+        .font-hero {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 30px;
+            color: var(--dark);
+            letter-spacing: -1px;
+        }
+
+        .font-hero span {
+            color: var(--primary);
+        }
+
+        .weight-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 6px;
+        }
+
+        .weight-row:hover {
+            background: #f5f5f5;
+        }
+
+        .weight-label {
+            width: 150px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mistakes */
+        .mistake-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .mistake-box {
+            border: 2px solid #FFEBEE;
+            padding: 30px;
+            background: #FFFBFC;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .mistake-box:hover {
+            border-color: var(--error);
+            transform: scale(1.02);
+        }
+
+        .dont {
+            color: var(--error);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .do {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Application */
+        .app-preview {
+            background: linear-gradient(135deg, var(--dark) 0%, #2d2d2d 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .phone-mock {
+            width: 240px;
+            height: 480px;
+            border: 10px solid #222;
+            border-radius: 30px;
+            margin: 0 auto;
+            background: white;
+            color: black;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-mock:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 20px;
+            background: #222;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+
+        /* Content Enhancements */
+        .value-card {
+            padding: 25px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(20, 70, 170, 0.05), rgba(86, 168, 88, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: linear-gradient(135deg, rgba(20, 70, 170, 0.1), rgba(86, 168, 88, 0.1));
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .value-card h3 {
+            padding-left: 0;
+            margin-top: 0;
+        }
+
+        .value-card h3:before {
+            display: none;
+        }
+
+        .tone-card {
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tone-card strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            section {
+                padding: 60px 50px;
+            }
+
+            .grid-2,
+            .mistake-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            section {
+                padding: 40px 30px;
+                min-height: auto;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media print {
+            nav {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+            }
+
+            section {
+                box-shadow: none;
+                border: 1px solid #EEE;
+                page-break-after: always;
+                min-height: auto;
+            }
+
+            .page-container {
+                max-width: 100%;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 85, 164, 0.3);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Glassmorphism for all cards */
+        .value-card,
+        .tone-card,
+        .mistake-box,
+        .logo-box,
+        .color-item {
+            background: linear-gradient(135deg, rgba(20, 70, 170, 0.05), rgba(86, 168, 88, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover,
+        .tone-card:hover,
+        .mistake-box:hover,
+        .logo-box:hover,
+        .color-item:hover {
+            background: linear-gradient(135deg, rgba(20, 70, 170, 0.1), rgba(86, 168, 88, 0.1));
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+
+        /* Specific overrides */
+        .value-card {
+            padding: 25px;
+            height: 100%;
+        }
+
+        .tone-card {
+            padding: 25px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .logo-box {
+            padding: 60px;
+            text-align: center;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mistake-box {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .color-item {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>TRANSPORI</h1>
+        <span class="nav-cat">1.0 Brand Strategy</span>
+        <ul>
+            <li><a href="#intro" class="active">1.1 Introduction</a></li>
+            <li><a href="#toc">1.2 Table of Contents</a></li>
+            <li><a href="#about">1.3 About the Brand</a></li>
+            <li><a href="#aim">1.4 Our Aim & Vision</a></li>
+            <li><a href="#values">1.5 Brand Values</a></li>
+            <li><a href="#tone">1.6 Tone of Voice</a></li>
+        </ul>
+        <span class="nav-cat">2.0 Visual Identity</span>
+        <ul>
+            <li><a href="#logo">2.1 Logomark</a></li>
+            <li><a href="#logotype">2.2 Logotype</a></li>
+            <li><a href="#lockup">2.3 Logo Lockup</a></li>
+            <li><a href="#space">2.4 Clear Space</a></li>
+            <li><a href="#size">2.5 Minimum Sizes</a></li>
+            <li><a href="#placement">2.6 Placement Rules</a></li>
+        </ul>
+        <span class="nav-cat">3.0 Design System</span>
+        <ul>
+            <li><a href="#colors">3.1 Color Palette</a></li>
+            <li><a href="#typo">3.2 Typography</a></li>
+            <li><a href="#imagery">3.3 Imagery & Graphics</a></li>
+            <li><a href="#mistakes">3.4 Common Mistakes</a></li>
+        </ul>
+        <span class="nav-cat">4.0 Applications</span>
+        <ul>
+            <li><a href="#app">4.1 Digital Applications</a></li>
+            <li><a href="#print">4.2 Print Materials</a></li>
+            <li><a href="#env">4.3 Environmental Signage</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-container">
+
+            <section id="intro">
+                <div class="page-meta">Brand Strategy | Page 01</div>
+                <span class="topic-num">1.1</span>
+                <h2>Introduction to Transpori</h2>
+                <p>Welcome to the official Transpori Brand Guidelines. This comprehensive document serves as the
+                    definitive resource for understanding and applying our brand identity across all touchpoints.</p>
+
+                <div class="highlight-box">
+                    <p>Our brand is more than a logo or color palette—it's the visual and verbal expression of our
+                        mission to transform public transportation in Tunisia. These guidelines ensure consistency,
+                        recognition, and trust across all communications.</p>
+                </div>
+
+                <p>By adhering to these standards, we create a unified brand experience that resonates with our
+                    audience, builds credibility, and supports our mission of creating innovative, sustainable
+                    transportation solutions.</p>
+
+                <div class="grid-3">
+                    <div class="value-card">
+                        <h3>Purpose</h3>
+                        <p>To provide clear guidance for implementing the Transpori brand consistently across all
+                            platforms and materials.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Audience</h3>
+                        <p>For all employees, partners, designers, and communicators representing the Transpori brand.
+                        </p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Usage</h3>
+                        <p>Mandatory for all official communications, marketing materials, and digital platforms.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="toc">
+                <div class="page-meta">Brand Strategy | Page 02</div>
+                <span class="topic-num">1.2</span>
+                <h2>Table of Contents</h2>
+                <p>Navigate through our comprehensive brand guidelines using this table of contents. Each section
+                    provides detailed specifications and examples for proper brand implementation.</p>
+
+                <div class="toc-container">
+                    <div class="toc-row">
+                        <span class="toc-num-bold">1.0</span>
+                        <span class="toc-title">Brand Strategy</span>
+                        <span class="toc-page">Pages 01-06</span>
+                    </div>
+                    <div class="toc-row">
+                        <span class="toc-num-bold">2.0</span>
+                        <span class="toc-title">Visual Identity & Logo Usage</span>
+                        <span class="toc-page">Pages 07-16</span>
+                    </div>
+                    <div class="toc-row">
+                        <span class="toc-num-bold">3.0</span>
+                        <span class="toc-title">Design System</span>
+                        <span class="toc-page">Pages 17-24</span>
+                    </div>
+                    <div class="toc-row">
+                        <span class="toc-num-bold">4.0</span>
+                        <span class="toc-title">Brand Applications</span>
+                        <span class="toc-page">Pages 25-30</span>
+                    </div>
+                    <div class="toc-row">
+                        <span class="toc-num-bold">5.0</span>
+                        <span class="toc-title">Implementation Checklist</span>
+                        <span class="toc-page">Pages 31-32</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Quick Start:</strong> For immediate needs, focus on sections 2.1 (Logo), 3.1 (Colors),
+                        and 3.2 (Typography) to ensure basic brand compliance.</p>
+                </div>
+            </section>
+
+            <section id="about">
+                <div class="page-meta">Brand Strategy | Page 03</div>
+                <span class="topic-num">1.3</span>
+                <h2>About Transpori</h2>
+                <p>Transpori is a pioneering Tunisian civic initiative dedicated to reimagining public transportation
+                    through innovation, sustainability, and cultural relevance. We bridge technology, design, and
+                    community engagement to create transportation systems that serve people first.</p>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Our Mission</h3>
+                        <p>To develop and implement intelligent, accessible, and sustainable transportation solutions
+                            that enhance urban mobility while respecting Tunisia's unique cultural and environmental
+                            context.</p>
+                    </div>
+                    <div>
+                        <h3>Our Approach</h3>
+                        <p>Combining data-driven insights with human-centered design to create transportation systems
+                            that are efficient, equitable, and adaptable to future needs.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Brand Essence:</strong> Transpori represents the intersection of innovation and civic
+                        responsibility—where technology meets community to create meaningful change in how people move
+                        through their cities.</p>
+                </div>
+            </section>
+
+            <section id="aim">
+                <div class="page-meta">Brand Strategy | Page 04</div>
+                <span class="topic-num">1.4</span>
+                <h2>Aim & Vision</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Our Aim</h3>
+                        <p>To transform public transportation in Tunisia by delivering innovative, user-centered
+                            solutions that exceed passenger expectations while honoring our rich cultural heritage. We
+                            aim to set new standards for safety, accessibility, and sustainability in urban mobility.
+                        </p>
+
+                        <div class="value-card">
+                            <h4>Key Objectives</h4>
+                            <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                                <li
+                                    style="margin-bottom: 12px; padding-left: 20px; border-left: 3px solid var(--accent); display: flex; align-items: center;">
+                                    <span style="font-weight: 500;">Increase public transportation adoption by
+                                        40%</span>
+                                </li>
+                                <li
+                                    style="margin-bottom: 12px; padding-left: 20px; border-left: 3px solid var(--accent); display: flex; align-items: center;">
+                                    <span style="font-weight: 500;">Reduce average commute time by 25%</span>
+                                </li>
+                                <li
+                                    style="margin-bottom: 12px; padding-left: 20px; border-left: 3px solid var(--accent); display: flex; align-items: center;">
+                                    <span style="font-weight: 500;">Achieve carbon-neutral operations by 2035</span>
+                                </li>
+                                <li
+                                    style="padding-left: 20px; border-left: 3px solid var(--accent); display: flex; align-items: center;">
+                                    <span style="font-weight: 500;">Create 100% accessible transportation
+                                        networks</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Our Vision</h3>
+                        <p>To become the benchmark for sustainable, culturally-responsive public transportation in North
+                            Africa—creating cities where mobility is seamless, equitable, and environmentally
+                            responsible.</p>
+
+                        <div class="highlight-box">
+                            <p>We envision a future where public transportation is not just a necessity but a preferred
+                                choice—a system that connects communities, stimulates economic growth, and enhances
+                                quality of life for all Tunisians.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="values">
+                <div class="page-meta">Brand Strategy | Page 05</div>
+                <span class="topic-num">1.5</span>
+                <h2>Brand Values</h2>
+                <p>Our values guide every decision we make and every solution we create. They are the foundation of our
+                    brand promise and our commitment to Tunisia's future.</p>
+
+                <div class="grid-3">
+                    <div class="value-card">
+                        <h3>Innovation</h3>
+                        <p>We continuously push boundaries, embracing new technologies and creative approaches to solve
+                            complex transportation challenges.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> R&D investment, pilot programs, tech partnerships</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Sustainability</h3>
+                        <p>We design for the future, prioritizing environmental responsibility, energy efficiency, and
+                            long-term viability in all our projects.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> Electric fleets, green infrastructure, waste reduction</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Accessibility</h3>
+                        <p>We believe mobility is a right. Our solutions are designed to be inclusive, affordable, and
+                            usable by everyone regardless of ability or circumstance.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> Universal design, fare equity, multi-lingual support</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Community</h3>
+                        <p>We engage deeply with the people we serve, respecting local culture and building
+                            transportation systems that strengthen social connections.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> Public consultations, cultural integration, local hiring</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Reliability</h3>
+                        <p>We build trust through consistent, dependable service that people can count on every day, in
+                            every condition.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> On-time performance, maintenance standards, real-time updates</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Transparency</h3>
+                        <p>We operate openly, sharing information about our operations, decisions, and performance with
+                            the communities we serve.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--primary);"><strong>In
+                                Practice:</strong> Public reporting, open data, community forums</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tone">
+                <div class="page-meta">Brand Strategy | Page 06</div>
+                <span class="topic-num">1.6</span>
+                <h2>Tone of Voice</h2>
+                <p>Our communication style reflects our brand personality. Whether writing website content, social media
+                    posts, or official reports, maintain these consistent tone attributes:</p>
+
+                <div class="grid-2">
+                    <div class="tone-card">
+                        <strong>Confident & Knowledgeable</strong>
+                        <p>We speak with authority about transportation, backed by data and expertise, but never in a
+                            way that alienates or confuses.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--gray);"><em>Instead of: "We think
+                                this might work..."<br>Say: "Our data shows this approach will improve efficiency
+                                by..."</em></p>
+                    </div>
+                    <div class="tone-card">
+                        <strong>Approachable & Inclusive</strong>
+                        <p>We communicate clearly and warmly, using plain language that welcomes everyone into the
+                            conversation about transportation.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--gray);"><em>Instead of: "Utilize the
+                                vehicular conveyance"<br>Say: "Use the bus"</em></p>
+                    </div>
+                    <div class="tone-card">
+                        <strong>Progressive & Forward-thinking</strong>
+                        <p>We speak about the future with optimism and excitement, focusing on possibilities and
+                            solutions rather than limitations.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--gray);"><em>Instead of: "Fixing old
+                                problems"<br>Say: "Building better futures"</em></p>
+                    </div>
+                    <div class="tone-card">
+                        <strong>Respectful & Community-focused</strong>
+                        <p>We honor Tunisia's diverse cultures and communities, speaking with respect for tradition
+                            while embracing positive change.</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--gray);"><em>Instead of: "Modernizing
+                                despite local customs"<br>Say: "Innovating with cultural understanding"</em></p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <p><strong>Tone Adjustments:</strong> While our core tone remains consistent, adjust formality based
+                        on context—more formal for official reports, more conversational for social media, always
+                        maintaining professionalism and clarity.</p>
+                </div>
+            </section>
+
+            <section id="logo">
+                <div class="page-meta">Visual Identity | Page 10</div>
+                <span class="topic-num">2.1</span>
+                <h2>The Logomark</h2>
+                <p>The Transpori logomark is a geometric symbol representing movement, connection, and innovation. Its
+                    sharp angles and negative space suggest intersecting routes and forward momentum.</p>
+
+                <div class="logo-box">
+                    <img src="logomark.png" alt="Logomark" style="max-height: 200px;">
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-top: 20px;">Primary Logomark Symbol</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Symbolism</h3>
+                        <p>The mark combines several meaningful elements:</p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 8px;"><strong>Arrow Forms:</strong> Represent forward movement and
+                                progress</li>
+                            <li style="margin-bottom: 8px;"><strong>Intersecting Lines:</strong> Symbolize connectivity
+                                and route integration</li>
+                            <li style="margin-bottom: 8px;"><strong>Negative Space:</strong> Creates a sense of
+                                efficiency and precision</li>
+                            <li><strong>Geometric Structure:</strong> Reflects systematic approach and reliability</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Usage Guidelines</h3>
+                        <p>The logomark should always:</p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 8px;">Be reproduced from official vector files</li>
+                            <li style="margin-bottom: 8px;">Maintain proper color specifications</li>
+                            <li style="margin-bottom: 8px;">Include adequate clear space around it</li>
+                            <li>Never be altered, distorted, or recreated</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="logotype">
+                <div class="page-meta">Visual Identity | Page 11</div>
+                <span class="topic-num">2.2</span>
+                <h2>Logotype</h2>
+                <p>The Transpori wordmark uses a custom, modern type treatment that communicates professionalism,
+                    clarity, and forward momentum. The bold, clean letterforms ensure high legibility at any size.</p>
+
+                <div class="logo-box"
+                    style="display: flex; justify-content: center; align-items: center; min-height: 200px; background: #000000;">
+                    <img src="logotype.png" alt="Logotype" style="max-height: 120px; width: auto;">
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Typography</h3>
+                        <p>The logotype uses a modified version of Bahnschrift with custom letter spacing and
+                            proportions optimized for brand recognition.</p>
+                        <p style="margin-top: 15px;"><strong>Key Characteristics:</strong></p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 8px;">Letter spacing: -0.5px</li>
+                            <li style="margin-bottom: 8px;">Weight: Bold / Heavy</li>
+                            <li>All caps treatment</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Clear Space</h3>
+                        <p>Maintain minimum clear space equal to the height of the letter 'T' on all sides of the
+                            logotype to ensure visibility and impact.</p>
+                        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                            <div style="border: 2px dashed var(--primary); padding: 30px; display: inline-block;">
+                                <div style="font-weight: 800; font-size: 1.5rem;">TRANSPORI</div>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--gray); margin-top: 10px;">Minimum clearance zone
+                                shown</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lockup">
+                <div class="page-meta">Visual Identity | Page 12</div>
+                <span class="topic-num">2.3</span>
+                <h2>Logo Combinations</h2>
+                <p>The standard logo lockup combines the logomark and logotype. We also have versatile combinations for
+                    different backgrounds.</p>
+
+                <div class="grid-2">
+                    <div class="logo-box">
+                        <img src="tp.png" alt="Standard Lockup" style="max-height: 80px; margin-bottom: 20px;">
+                        <p style="font-size: 0.8rem; color: var(--gray);">Standard Dark</p>
+                    </div>
+                    <div class="logo-box" style="background: #000000;">
+                        <img src="tpw.png" alt="Light Lockup" style="max-height: 80px; margin-bottom: 20px;">
+                        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">Standard Light</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Variations:</strong> Use the standard dark version on light backgrounds, and the white
+                        version on dark or photo backgrounds.</p>
+                </div>
+            </section>
+
+
+
+            <section id="variations">
+                <div class="page-meta">Visual Identity | Page 13</div>
+                <span class="topic-num">2.4</span>
+                <h2>All Variations</h2>
+                <p>A complete overview of all approved logo variations and their file names.</p>
+                <div class="logo-box">
+                    <img src="transporii all.png" alt="All Variations" style="max-width: 100%;">
+                </div>
+            </section>
+
+            <section id="animation">
+                <div class="page-meta">Visual Identity | Page 14</div>
+                <span class="topic-num">2.5</span>
+                <h2>Animation</h2>
+                <p>Our brand comes alive through motion. This animation demonstrates the dynamic nature of our
+                    identity.</p>
+
+                <div class="logo-box" style="padding: 0; overflow: hidden; background: black;">
+                    <video autoplay loop muted playsinline style="width: 100%; height: auto; display: block;">
+                        <source src="transpori animation - Made with Clipchamp.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </section>
+            <section id="space">
+                <span class="topic-num">2.6</span>
+                <h2>Clear Space & Isolation</h2>
+                <p>To protect logo integrity and ensure maximum impact, maintain adequate clear space around all logo
+                    variations. This prevents visual clutter and maintains brand prominence.</p>
+
+                <div class="logo-box">
+                    <img src="clear space.png" alt="Clear Space" style="max-height: 250px;">
+                    <p style="font-size: 0.85rem; color: var(--gray); margin-top: 20px;">Minimum clearance zone defined
+                        by
+                        'T' height</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Clear Space Rules</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 10px;">Minimum clear space equals the height of the 'T' in
+                                TRANSPORI</li>
+                            <li style="margin-bottom: 10px;">No text, graphics, or other elements within this zone</li>
+                            <li style="margin-bottom: 10px;">Increase clearance in busy layouts or complex backgrounds
+                            </li>
+                            <li>When in doubt, provide more space rather than less</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Background Considerations</h3>
+                        <p>The logo should always be placed on backgrounds that provide sufficient contrast for clear
+                            visibility.</p>
+                        <div style="background: var(--dark); padding: 15px; border-radius: 6px; margin-top: 15px;">
+                            <div style="color: white; font-weight: 800; font-size: 1.2rem;">TRANSPORI</div>
+                            <p style="color: #AAA; font-size: 0.8rem; margin-top: 5px;">Light logo on dark background
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="size">
+                <div class="page-meta">Visual Identity | Page 14</div>
+                <span class="topic-num">2.7</span>
+                <h2>Minimum Sizes</h2>
+                <p>To ensure legibility, the logo should never be used smaller than the specified minimum sizes per
+                    medium.
+                </p>
+
+                <div class="logo-box">
+                    <img src="minimum.png" alt="Minimum Sizes" style="max-height: 250px;">
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Print Minimums</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 8px;"><strong>Full Lockup:</strong> 25mm width</li>
+                            <li style="margin-bottom: 8px;"><strong>Logomark Only:</strong> 10mm width</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Digital Minimums</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 8px;"><strong>Full Lockup:</strong> 100px width</li>
+                            <li style="margin-bottom: 8px;"><strong>Logomark Only:</strong> 32px width</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="colors">
+                <div class="page-meta">Design System | Page 17</div>
+                <span class="topic-num">3.1</span>
+                <h2>Color Palette</h2>
+                <p>Our color system is built on two core colors: Transpori Blue and Green. These colors represent trust,
+                    sustainability, and reliability.</p>
+
+                <div class="color-palette">
+                    <div class="color-item">
+                        <div class="swatch" style="background: var(--primary);">
+                            <span style="color: white; font-weight: 600; font-size: 0.8rem;">PRIMARY</span>
+                        </div>
+                        <div class="color-meta">
+                            <strong>Transpori Blue</strong><br>
+                            HEX: #1446aa<br>
+                            Usage: Primary Brand Color, Headings, Highlights
+                        </div>
+                    </div>
+                    <div class="color-item">
+                        <div class="swatch" style="background: var(--accent);">
+                            <span style="color: white; font-weight: 600; font-size: 0.8rem;">SECONDARY</span>
+                        </div>
+                        <div class="color-meta">
+                            <strong>Sustainable Green</strong><br>
+                            HEX: #56a858<br>
+                            Usage: Action Buttons, Success States, Nature/Eco themes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="color-palette" style="margin-top: 30px;">
+                    <div class="color-item" style="flex: 2; min-width: 100%;">
+                        <div
+                            style="height: 100px; width: 100%; background: linear-gradient(to right, #1446aa, #56a858); display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                            <span style="color: white; font-weight: 700; letter-spacing: 2px;">BRAND GRADIENT</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="typo">
+                <div class="page-meta">Design System | Page 20</div>
+                <span class="topic-num">3.2</span>
+                <h2>Typography</h2>
+                <p>Bahnschrift is our primary typeface family, chosen for its strong geometric character and high
+                    legibility. It provides a modern, industrial yet approachable feel.</p>
+
+                <div class="typo-sample">
+                    <div class="logo-box" style="padding: 20px; border: none;">
+                        <img src="font.png" alt="Font Family" style="max-width: 100%; box-shadow: none;">
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 50px;">
+                    <div>
+                        <h3>Type Scale</h3>
+                        <p>Use consistent type scale for visual hierarchy:</p>
+                        <div style="margin-top: 20px;">
+                            <div style="margin-bottom: 20px;">
+                                <span
+                                    style="font-size: 0.8rem; color: var(--gray); display: block; margin-bottom: 5px;">Heading
+                                    1 (Extra Bold)</span>
+                                <h1 style="font-size: 3rem; margin: 0; line-height: 1.1;">Heading 1</h1>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <span
+                                    style="font-size: 0.8rem; color: var(--gray); display: block; margin-bottom: 5px;">Heading
+                                    2 (Bold)</span>
+                                <h2 style="font-size: 2.2rem; margin: 0; line-height: 1.2;">Heading 2</h2>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <span
+                                    style="font-size: 0.8rem; color: var(--gray); display: block; margin-bottom: 5px;">Heading
+                                    3 (SemiBold)</span>
+                                <h3 style="font-size: 1.5rem; margin: 0; padding: 0; line-height: 1.3;">Heading 3</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Font Weights</h3>
+                        <p>Bahnschrift supports variable weight. We primarily use:</p>
+                        <ul style="padding-left: 20px; margin-top: 15px;">
+                            <li style="margin-bottom: 12px;"><strong style="font-weight: 800;">Bold /
+                                    ExtraBold</strong><br>For display headers and emphasis.</li>
+                            <li style="margin-bottom: 12px;"><strong style="font-weight: 500;">Medium</strong><br>For
+                                subheaders and UI buttons.</li>
+                            <li style="margin-bottom: 12px;"><strong style="font-weight: 400;">Regular</strong><br>For
+                                standard body text and long-form content.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mistakes">
+                <div class="page-meta">Design System | Page 22</div>
+                <span class="topic-num">3.4</span>
+                <h2>Common Mistakes</h2>
+                <p>Avoid these common errors to maintain brand integrity and visual consistency across all applications.
+                </p>
+
+                <div class="mistake-grid">
+                    <div class="mistake-box">
+                        <div
+                            style="transform: skewX(20deg); font-weight: 800; font-size: 1.8rem; color: #CCC; padding: 20px 0;">
+                            TRANSPORI</div>
+                        <span class="dont">Don't Distort or Stretch</span>
+                        <p style="font-size: 0.85rem; color: var(--gray); margin-top: 10px;">Always maintain original
+                            proportions</p>
+                    </div>
+                    <div class="mistake-box">
+                        <div
+                            style="font-weight: 800; font-size: 1.8rem; color: #1446aa; padding: 20px 0; background: #1446aa;">
+                            TRANSPORI</div>
+                        <span class="dont">Insufficient Contrast</span>
+                        <p style="font-size: 0.85rem; color: var(--gray); margin-top: 10px;">Ensure logo visibility on
+                            all
+                            backgrounds</p>
+                    </div>
+                    <div class="mistake-box">
+                        <div style="font-weight: 800; font-size: 1.8rem; color: #FF0000; padding: 20px 0;">TRANSPORI
+                        </div>
+                        <span class="dont">Wrong Colors</span>
+                        <p style="font-size: 0.85rem; color: var(--gray); margin-top: 10px;">Use only official brand
+                            colors
+                        </p>
+                    </div>
+                    <div class="mistake-box">
+                        <div
+                            style="text-align: center; font-weight: 800; font-size: 1.8rem; color: #CCC; padding: 20px 0; font-family: 'Times New Roman', serif;">
+                            Transpori</div>
+                        <span class="dont">Wrong Fonts</span>
+                        <p style="font-size: 0.85rem; color: var(--gray); margin-top: 10px;">Use only Bahnschrift font
+                            family</p>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 40px;">
+                    <div>
+                        <h3>Correct Examples</h3>
+                        <div
+                            style="border: 2px solid var(--success); padding: 25px; border-radius: 8px; margin-top: 15px; background: #F1F8E9;">
+                            <div style="font-weight: 800; font-size: 1.8rem; color: var(--primary);">TRANSPORI</div>
+                            <span class="do">Correct Usage</span>
+                            <p style="font-size: 0.85rem; color: var(--gray); margin-top: 10px;">Proper color,
+                                proportion,
+                                and styling</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Remember</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 10px;">Always use approved logo files</li>
+                            <li style="margin-bottom: 10px;">Never recreate or modify the logo</li>
+                            <li style="margin-bottom: 10px;">Maintain minimum size requirements</li>
+                            <li>When in doubt, consult these guidelines</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="app">
+                <div class="page-meta">Applications | Page 25</div>
+                <span class="topic-num">4.1</span>
+                <h2>Digital Applications</h2>
+                <p>Our brand system adapts seamlessly to digital platforms, providing consistent user experiences across
+                    websites, mobile apps, and social media.</p>
+
+                <div class="app-preview">
+                    <div class="phone-mock">
+                        <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                            <div
+                                style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-right: 10px;">
+                                T</div>
+                            <div style="font-weight: 700; color: var(--dark);">TRANSPORI</div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, var(--primary), var(--secondary)); height: 100px; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
+                            <div style="color: white; text-align: center;">
+                                <div style="font-weight: 600; font-size: 0.9rem;">NEXT BUS</div>
+                                <div style="font-size: 1.8rem; font-weight: 800;">8 min</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <div
+                                style="background: #f0f0f0; height: 12px; width: 100%; border-radius: 6px; margin-bottom: 8px;">
+                            </div>
+                            <div
+                                style="background: #f0f0f0; height: 12px; width: 80%; border-radius: 6px; margin-bottom: 8px;">
+                            </div>
+                            <div style="background: #f0f0f0; height: 12px; width: 90%; border-radius: 6px;"></div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px;">
+                            <div
+                                style="background: #f0f0f0; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <div style="font-size: 0.7rem; color: var(--gray);">ROUTES</div>
+                            </div>
+                            <div
+                                style="background: #f0f0f0; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <div style="font-size: 0.7rem; color: var(--gray);">TICKETS</div>
+                            </div>
+                            <div
+                                style="background: #f0f0f0; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <div style="font-size: 0.7rem; color: var(--gray);">ALERTS</div>
+                            </div>
+                            <div
+                                style="background: #f0f0f0; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <div style="font-size: 0.7rem; color: var(--gray);">PLAN</div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: var(--accent); color: white; padding: 15px; font-size: 0.8rem; border-radius: 25px; text-align: center; font-weight: 600;">
+                            REPORT INCIDENT
+                        </div>
+                    </div>
+                    <p style="color: white; margin-top: 30px; font-size: 0.9rem;">Mobile App Interface Concept •
+                        Demonstrating brand colors, typography, and UI principles</p>
+                </div>
+
+                <div class="grid-2" style="margin-top: 40px;">
+                    <div>
+                        <h3>Digital Guidelines</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 10px;">Use responsive design principles</li>
+                            <li style="margin-bottom: 10px;">Ensure touch targets are at least 44x44px</li>
+                            <li style="margin-bottom: 10px;">Maintain WCAG 2.1 AA accessibility standards</li>
+                            <li style="margin-bottom: 10px;">Optimize images for fast loading</li>
+                            <li>Test across devices and screen sizes</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Social Media</h3>
+                        <p>Use our social media templates for consistent branding across platforms. Include the logo in
+                            profile images and use brand colors in all graphics.</p>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <div
+                                style="background: var(--primary); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                f</div>
+                            <div
+                                style="background: var(--secondary); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                in</div>
+                            <div
+                                style="background: var(--accent); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                t</div>
+                            <div
+                                style="background: var(--dark); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                ig</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="scroll-indicator" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+
+    <script>
+        // Scroll to top button visibility
+        window.addEventListener('scroll', function () {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,13 +1,781 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | Safe Transportation Reporting System</title>
+    <title>Transpori | Système de Reporting de Sécurité des Transports</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="C:\xampp\htdocs\PFA\transpori\home\css\transpori css.css">
-    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --danger: #ef4444;
+            --text: #ffffff;
+            --text-secondary: #e0e7ff;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 1rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            padding: 150px 0 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Utilities */
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+
+        .mt-16 {
+            margin-top: 4rem;
+        }
+
+
+        /* ========== SECTIONS ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        /* Glass Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Emergency Contacts */
+        .emergency-contacts {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .emergency-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .emergency-card {
+            flex: 0 1 280px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+            cursor: pointer;
+        }
+
+        .emergency-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .transport-info-card .emergency-icon {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+
+        .transport-info-card:hover {
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+
+        .emergency-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .emergency-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .emergency-number {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image .placeholder-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .about-image .placeholder-image i {
+            font-size: 5rem;
+        }
+
+        /* Services Section */
+        #services {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Articles Section */
+        .articles {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .article-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text);
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .article-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form option {
+            background: #1e1b4b;
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            color: #ffffff;
+        }
+
+        .footer-column p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+            padding-left: 5px;
+        }
+
+        .footer-column form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-secondary);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .auth-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            /* Mobile menu */
+            .nav-links.mobile-active {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            }
+
+            .nav-links.mobile-active li {
+                width: 100%;
+            }
+
+            .nav-links.mobile-active .nav-link {
+                display: block;
+                padding: 1rem;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+            }
+
+            .nav-links.mobile-active .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .auth-buttons.mobile-active {
+                display: flex;
+                position: absolute;
+                top: calc(100% + 200px);
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 1rem;
+                justify-content: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .emergency-grid,
+            .services-grid,
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
@@ -18,16 +786,16 @@
                     Transpori
                 </a>
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À Propos</a></li>
                     <li><a href="#services">Services</a></li>
-                    <li><a href="#articles">Resources</a></li>
+                    <li><a href="#articles">Ressources</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="auth-buttons">
-    <a href="../login...signup/log sign.html?tab=login" class="btn btn-outline">Login</a>
-    <a href="../login...signup/log sign.html?tab=signup" class="btn">Sign Up</a>
-</div>
+                    <a href="../login...signup/log sign.html?tab=login" class="btn btn-outline">Se Connecter</a>
+                    <a href="../login...signup/log sign.html?tab=signup" class="btn">S'inscrire</a>
+                </div>
                 <button class="hamburger">
                     <i class="fas fa-bars"></i>
                 </button>
@@ -39,11 +807,12 @@
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Safe Transportation for <span style="color: var(--primary);">Everyone</span></h1>
-                <p>Transpori is a community-driven platform for reporting safety incidents, sharing experiences, and accessing resources to make public transportation safer in Tunisia.</p>
+                <h1>Des Transports Sûrs pour <span style="color: var(--primary);">Tous</span></h1>
+                <p>Transpori est une plateforme communautaire pour signaler les incidents de sécurité, partager des
+                    expériences et accéder à des ressources pour rendre les transports publics plus sûrs en Tunisie.</p>
                 <div class="hero-btns">
-                    <a href="#services" class="btn">Report an Incident</a>
-                    <a href="#articles" class="btn btn-outline">View Resources</a>
+                    <a href="#services" class="btn">Signaler un Incident</a>
+                    <a href="#articles" class="btn btn-outline">Voir les Ressources</a>
                 </div>
             </div>
         </div>
@@ -53,7 +822,7 @@
     <section class="emergency-contacts">
         <div class="container">
             <div class="section-title">
-                <h2>Emergency Contacts</h2>
+                <h2>Contacts d'Urgence</h2>
             </div>
             <div class="emergency-grid">
                 <div class="emergency-card">
@@ -74,7 +843,7 @@
                     <div class="emergency-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h3>Anti-Corruption Line</h3>
+                    <h3>Ligne Anti-Corruption</h3>
                     <div class="emergency-number">1899</div>
                 </div>
                 <div class="emergency-card">
@@ -92,17 +861,22 @@
     <section id="about" class="about">
         <div class="container">
             <div class="section-title">
-                <h2>About Transpori</h2>
+                <h2>À Propos de Transpori</h2>
             </div>
             <div class="about-content">
                 <div class="about-text">
-                    <h2>Making Transportation Safer Together</h2>
-                    <p>Transpori is a safe transportation reporting system designed to empower citizens, improve safety standards, and create accountability in Tunisia's public transportation system.</p>
-                    <p>Our platform allows users to report incidents, share experiences, access emergency contacts, and stay informed about transportation safety through educational resources and community engagement.</p>
-                    <a href="../login...signup/auth.html?tab=signup" class="btn">Join Our Community</a>
+                    <h2>Rendre les Transports Plus Sûrs, Ensemble</h2>
+                    <p>Transpori est un système de signalement de sécurité des transports conçu pour responsabiliser les
+                        citoyens, améliorer les normes de sécurité et créer une responsabilité dans le système de
+                        transport public tunisien.</p>
+                    <p>Notre plateforme permet aux utilisateurs de signaler des incidents, de partager des expériences,
+                        d'accéder aux contacts d'urgence et de rester informés sur la sécurité des transports grâce à
+                        des ressources éducatives et à l'engagement communautaire.</p>
+                    <a href="../login...signup/auth.html?tab=signup" class="btn">Rejoindre Notre Communauté</a>
                 </div>
                 <div class="about-image">
-                    <div style="width: 100%; height: 400px; background-color: #dbeafe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                    <div
+                        style="width: 100%; height: 400px; background-color: #dbeafe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray);">
                         <i class="fas fa-bus" style="font-size: 5rem; color: var(--primary);"></i>
                     </div>
                 </div>
@@ -114,40 +888,44 @@
     <section id="services">
         <div class="container">
             <div class="section-title">
-                <h2>Our Services</h2>
+                <h2>Nos Services</h2>
             </div>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-exclamation-triangle"></i>
                     </div>
-                    <h3>Incident Reporting</h3>
-                    <p>Report safety incidents and harassment cases in public transportation with our secure, anonymous system.</p>
-                    <a href="../login...signup/auth.html?tab=signup" class="btn">Report Now</a>
+                    <h3>Signalement d'Incidents</h3>
+                    <p>Signalez les incidents de sécurité et les cas de harcèlement dans les transports publics grâce à
+                        notre système sécurisé et anonyme.</p>
+                    <a href="../login...signup/auth.html?tab=signup" class="btn">Signaler Maintenant</a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-comments"></i>
                     </div>
-                    <h3>Share Experiences</h3>
-                    <p>Share your positive and negative transportation experiences to help others and drive improvements.</p>
-                    <a href="../login...signup/auth.html?tab=signup" class="btn">Share Experience</a>
+                    <h3>Partager des Expériences</h3>
+                    <p>Partagez vos expériences positives et négatives de transport pour aider les autres et favoriser
+                        les améliorations.</p>
+                    <a href="../login...signup/auth.html?tab=signup" class="btn">Partager une Expérience</a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-chart-bar"></i>
                     </div>
-                    <h3>Safety Statistics</h3>
-                    <p>View statistics and trends about transportation safety issues to stay informed about current challenges.</p>
-                    <a href="#" class="btn">View Statistics</a>
+                    <h3>Statistiques de Sécurité</h3>
+                    <p>Consultez les statistiques et tendances sur les problèmes de sécurité des transports pour rester
+                        informé des défis actuels.</p>
+                    <a href="#" class="btn">Voir les Statistiques</a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-calendar-alt"></i>
                     </div>
-                    <h3>Community Events</h3>
-                    <p>Participate in community events and awareness campaigns to promote transportation safety.</p>
-                    <a href="#" class="btn">View Events</a>
+                    <h3>Événements Communautaires</h3>
+                    <p>Participez aux événements communautaires et aux campagnes de sensibilisation pour promouvoir la
+                        sécurité des transports.</p>
+                    <a href="#" class="btn">Voir les Événements</a>
                 </div>
             </div>
         </div>
@@ -157,7 +935,7 @@
     <section id="articles" class="articles">
         <div class="container">
             <div class="section-title">
-                <h2>Safety Resources</h2>
+                <h2>Ressources de Sécurité</h2>
             </div>
             <div class="articles-grid">
                 <div class="article-card">
@@ -165,13 +943,14 @@
                         <i class="fas fa-user-shield"></i>
                     </div>
                     <div class="article-content">
-                        <h3>Your Rights in Public Transportation</h3>
-                        <p>Learn about your legal rights and protections when using public transportation in Tunisia.</p>
+                        <h3>Vos Droits dans les Transports Publics</h3>
+                        <p>Apprenez-en plus sur vos droits légaux et les protections lors de l'utilisation des
+                            transports publics en Tunisie.</p>
                         <div class="article-meta">
-                            <span><i class="far fa-calendar"></i> May 15, 2023</span>
-                            <span><i class="far fa-eye"></i> 1.2K views</span>
+                            <span><i class="far fa-calendar"></i> 15 Mai 2023</span>
+                            <span><i class="far fa-eye"></i> 1.2K vues</span>
                         </div>
-                        <a href="#" class="btn btn-outline">Read More</a>
+                        <a href="#" class="btn btn-outline">Lire la Suite</a>
                     </div>
                 </div>
                 <div class="article-card">
@@ -179,13 +958,14 @@
                         <i class="fas fa-users"></i>
                     </div>
                     <div class="article-content">
-                        <h3>Community Safety Initiatives</h3>
-                        <p>Discover how community-led initiatives are making transportation safer for everyone.</p>
+                        <h3>Initiatives de Sécurité Communautaire</h3>
+                        <p>Découvrez comment les initiatives communautaires rendent les transports plus sûrs pour tous.
+                        </p>
                         <div class="article-meta">
-                            <span><i class="far fa-calendar"></i> April 28, 2023</span>
-                            <span><i class="far fa-eye"></i> 987 views</span>
+                            <span><i class="far fa-calendar"></i> 28 Avril 2023</span>
+                            <span><i class="far fa-eye"></i> 987 vues</span>
                         </div>
-                        <a href="#" class="btn btn-outline">Read More</a>
+                        <a href="#" class="btn btn-outline">Lire la Suite</a>
                     </div>
                 </div>
                 <div class="article-card">
@@ -193,13 +973,14 @@
                         <i class="fas fa-traffic-light"></i>
                     </div>
                     <div class="article-content">
-                        <h3>Transportation Safety Updates</h3>
-                        <p>Stay informed about the latest safety measures and updates in Tunisia's transport system.</p>
+                        <h3>Mises à Jour de Sécurité des Transports</h3>
+                        <p>Restez informé des dernières mesures de sécurité et mises à jour du système de transport
+                            tunisien.</p>
                         <div class="article-meta">
-                            <span><i class="far fa-calendar"></i> June 3, 2023</span>
-                            <span><i class="far fa-eye"></i> 1.5K views</span>
+                            <span><i class="far fa-calendar"></i> 3 Juin 2023</span>
+                            <span><i class="far fa-eye"></i> 1.5K vues</span>
                         </div>
-                        <a href="#" class="btn btn-outline">Read More</a>
+                        <a href="#" class="btn btn-outline">Lire la Suite</a>
                     </div>
                 </div>
             </div>
@@ -210,7 +991,7 @@
     <section id="contact">
         <div class="container">
             <div class="section-title">
-                <h2>Contact Us</h2>
+                <h2>Contactez-Nous</h2>
             </div>
             <div class="contact-content">
                 <div class="contact-info">
@@ -219,8 +1000,8 @@
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div>
-                            <h3>Location</h3>
-                            <p>Tunis, Tunisia</p>
+                            <h3>Localisation</h3>
+                            <p>Tunis, Tunisie</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -237,7 +1018,7 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div>
-                            <h3>Phone</h3>
+                            <h3>Téléphone</h3>
                             <p>+216 12 345 678</p>
                         </div>
                     </div>
@@ -246,24 +1027,24 @@
                             <i class="fas fa-clock"></i>
                         </div>
                         <div>
-                            <h3>Working Hours</h3>
-                            <p>Monday - Friday: 9:00 - 17:00</p>
+                            <h3>Heures de Travail</h3>
+                            <p>Lundi - Vendredi: 9:00 - 17:00</p>
                         </div>
                     </div>
                 </div>
                 <div class="contact-form">
                     <form>
-                        <input type="text" placeholder="Your Name" required>
-                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Votre Nom" required>
+                        <input type="email" placeholder="Votre Email" required>
                         <select required>
-                            <option value="" disabled selected>Select Inquiry Type</option>
-                            <option value="report">Report an Incident</option>
-                            <option value="experience">Share an Experience</option>
+                            <option value="" disabled selected>Sélectionnez le Type de Demande</option>
+                            <option value="report">Signaler un Incident</option>
+                            <option value="experience">Partager une Expérience</option>
                             <option value="suggestion">Suggestion</option>
-                            <option value="general">General Inquiry</option>
+                            <option value="general">Demande Générale</option>
                         </select>
-                        <textarea placeholder="Your Message" required></textarea>
-                        <button type="submit" class="btn">Send Message</button>
+                        <textarea placeholder="Votre Message" required></textarea>
+                        <button type="submit" class="btn">Envoyer le Message</button>
                     </form>
                 </div>
             </div>
@@ -276,41 +1057,96 @@
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>Transpori</h3>
-                    <p>Making public transportation safer through community reporting, education, and advocacy.</p>
+                    <p>Rendre les transports publics plus sûrs grâce au signalement communautaire, à l'éducation et au
+                        plaidoyer.</p>
                 </div>
                 <div class="footer-column">
-                    <h3>Quick Links</h3>
+                    <h3>Liens Rapides</h3>
                     <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#services">Report Incident</a></li>
-                        <li><a href="#articles">Resources</a></li>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À Propos de Nous</a></li>
+                        <li><a href="#services">Signaler Incident</a></li>
+                        <li><a href="#articles">Ressources</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Services</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Incident Reporting</a></li>
-                        <li><a href="#">Experience Sharing</a></li>
-                        <li><a href="#">Safety Statistics</a></li>
-                        <li><a href="#">Educational Resources</a></li>
-                        <li><a href="#">Community Events</a></li>
+                        <li><a href="#">Signalement d'Incidents</a></li>
+                        <li><a href="#">Partage d'Expérience</a></li>
+                        <li><a href="#">Statistiques de Sécurité</a></li>
+                        <li><a href="#">Ressources Éducatives</a></li>
+                        <li><a href="#">Événements Communautaires</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Newsletter</h3>
-                    <p>Subscribe to our newsletter for safety updates and transportation news.</p>
+                    <p>Abonnez-vous à notre newsletter pour les mises à jour de sécurité et les nouvelles des
+                        transports.</p>
                     <form>
-                        <input type="email" placeholder="Your Email" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none;">
-                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                        <input type="email" placeholder="Votre Email"
+                            style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">S'abonner</button>
                     </form>
                 </div>
             </div>
-            <p class="copyright">&copy; 2025 Transpori. All Rights Reserved. | Safe Transportation Reporting System</p>
+            <p class="copyright">&copy; 2025 Transpori. Tous Droits Réservés. | Système de Signalement de Sécurité des
+                Transports</p>
         </div>
     </footer>
 
-    <script src="transpori/javascript/javascript.js"></script>
+    <style>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+                const hamburger=document.querySelector('.hamburger');
+                const navLinks=document.querySelector('.nav-links');
+                const authButtons=document.querySelector('.auth-buttons');
+
+                if (hamburger) {
+                    hamburger.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            navLinks.classList.toggle('mobile-active');
+                            authButtons.classList.toggle('mobile-active');
+                        });
+                }
+
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(e) {
+                        if ( !e.target.closest('.navbar')) {
+                            navLinks.classList.remove('mobile-active');
+                            authButtons.classList.remove('mobile-active');
+                        }
+                    });
+
+                // Close mobile menu when clicking a link
+                document.querySelectorAll('.nav-link').forEach(link=> {
+                        link.addEventListener('click', function() {
+                                navLinks.classList.remove('mobile-active');
+                                authButtons.classList.remove('mobile-active');
+                            });
+                    });
+
+                // Smooth scrolling for anchor links
+                document.querySelectorAll('.scroll-link').forEach(link=> {
+                        link.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                const targetId=this.getAttribute('href');
+
+                                if (targetId.startsWith ('#')) {
+                                    const targetElement=document.querySelector(targetId);
+
+                                    if (targetElement) {
+                                        window.scrollTo({
+                                            top: targetElement.offsetTop - 80,
+                                            behavior: 'smooth'
+                                        });
+                                }
+                            }
+                        });
+                });
+        });
+    </style>
 </body>
+
 </html>

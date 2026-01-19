@@ -57,62 +57,74 @@ $pending_count = $result['pending_count'] ?? 0;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | Dashboard</title>
+    <title>Transpori | Tableau de Bord</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/PFA/transpori/home/css/transpori css.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
 </head>
 <body class="dashboard-page">
     <!-- Header -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <a href="index.php" class="logo">
-                    <i class="fas fa-shield-alt"></i>
-                    Transpori
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <a href="/PFA/transpori/home/transpori.php" class="logo">
+                <img src="/PFA/transpori/images/transporii.png" 
+                     alt="Transpori Logo" 
+                     class="logo-img"
+                     onmouseover="this.src='/PFA/transpori/images/tp.png'"
+                     onmouseout="this.src='/PFA/transpori/images/transporii.png'"
+                     style="height: 40px; width: auto; object-fit: contain; transition: all 0.3s ease;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.php" class="nav-link active">Accueil</a></li>
+                <li><a href="my-experiences.php" class="nav-link">Mes Expériences</a></li>
+                <li><a href="share.php" class="nav-link">Partager Expérience</a></li>
+                <li><a href="events.php" class="nav-link">Événements</a></li>
+                <li><a href="tips.php" class="nav-link">Articles</a></li>
+                <li><a href="emergency.php" class="nav-link">Contacts d'Urgence</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="profile.php" class="profile-btn">
+                    <div class="profile-avatar">
+                        <?php echo substr($user_name, 0, 2); ?>
+                    </div>
+                    <span><?php echo htmlspecialchars(explode(' ', $user_name)[0]); ?></span>
                 </a>
-                <ul class="nav-links">
-                    <li><a href="index.php" class="nav-link">Home</a></li>
-                    <li><a href="my-experiences.php" class="nav-link">My Experiences</a></li>
-                    <li><a href="share.php" class="nav-link">Share Experience</a></li>
-                    <li><a href="tips.php" class="nav-link">Safety Tips</a></li>
-                    <li><a href="emergency.php" class="nav-link">Emergency Contacts</a></li>
-                </ul>
-                <div class="auth-buttons">
-                    <a href="#" class="profile-btn">
-                        <div class="profile-avatar">
-                            <?php echo substr($user_name, 0, 2); ?>
-                        </div>
-                        <span><?php echo htmlspecialchars(explode(' ', $user_name)[0]); ?></span>
-                    </a>
-                    <a href="logout.php" class="btn btn-outline">Logout</a>
-                </div>
-                <button class="hamburger">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </nav>
-        </div>
-    </header>
+                <a href="logout.php" class="btn btn-outline">Déconnexion</a>
+            </div>
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </div>
+</header>
 
     <main class="main-content">
         
         <div class="dashboard-header">
             <div>
-                <h1 class="text-3xl font-extrabold">Welcome back, <?php echo htmlspecialchars(explode(' ', $user_name)[0]); ?>!</h1>
-                <p class="text-text-secondary">Recent experiences from our community</p>
+                <h1 class="text-3xl font-extrabold">Bienvenue, <?php echo htmlspecialchars(explode(' ', $user_name)[0]); ?>!</h1>
+                <p class="text-text-secondary">Expériences récentes de notre communauté</p>
                 <?php if ($pending_count > 0): ?>
                 <div class="mt-2">
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-yellow-500/20 text-yellow-400">
                         <i class="fas fa-clock mr-1"></i>
-                        You have <?php echo $pending_count; ?> experience(s) awaiting approval
+                        Vous avez <?php echo $pending_count; ?> expérience(s) en attente d'approbation
                     </span>
                 </div>
                 <?php endif; ?>
             </div>
             <button class="btn" onclick="window.location.href='share.php'">
-                <i class="fas fa-plus mr-2"></i> Share Experience
+                <i class="fas fa-plus mr-2"></i> Partager une Expérience
             </button>
         </div>
         
@@ -124,7 +136,7 @@ $pending_count = $result['pending_count'] ?? 0;
                 </div>
                 <div>
                     <div class="stat-value"><?php echo $stats['total_experiences'] ?? 0; ?></div>
-                    <div class="stat-label">Total Experiences</div>
+                    <div class="stat-label">Total Expériences</div>
                 </div>
             </div>
             
@@ -134,7 +146,7 @@ $pending_count = $result['pending_count'] ?? 0;
                 </div>
                 <div>
                     <div class="stat-value"><?php echo $stats['approved_experiences'] ?? 0; ?></div>
-                    <div class="stat-label">Approved</div>
+                    <div class="stat-label">Approuvé</div>
                 </div>
             </div>
             
@@ -144,7 +156,7 @@ $pending_count = $result['pending_count'] ?? 0;
                 </div>
                 <div>
                     <div class="stat-value"><?php echo $stats['pending_experiences'] ?? 0; ?></div>
-                    <div class="stat-label">Pending</div>
+                    <div class="stat-label">En Attente</div>
                 </div>
             </div>
             
@@ -154,25 +166,25 @@ $pending_count = $result['pending_count'] ?? 0;
                 </div>
                 <div>
                     <div class="stat-value"><?php echo $stats['rejected_experiences'] ?? 0; ?></div>
-                    <div class="stat-label">Rejected</div>
+                    <div class="stat-label">Rejeté</div>
                 </div>
             </div>
         </div>
 
         <!-- Community Experiences -->
         <div class="section-title mb-6">
-            <h2>Recent Community Experiences</h2>
-            <small class="text-text-secondary">All posts are approved by moderators</small>
+            <h2>Expériences Récentes de la Communauté</h2>
+            <small class="text-text-secondary">Tous les posts sont approuvés par des modérateurs</small>
         </div>
         
         <div class="space-y-6 mb-8">
             <?php if (empty($public_experiences)): ?>
                 <div class="post-card text-center py-8">
                     <i class="fas fa-edit text-4xl text-text-secondary mb-4"></i>
-                    <h3 class="text-xl font-bold text-text mb-2">No approved experiences yet</h3>
-                    <p class="text-text-secondary mb-6">Be the first to share an experience!</p>
+                    <h3 class="text-xl font-bold text-text mb-2">Aucune expérience approuvée pour le moment</h3>
+                    <p class="text-text-secondary mb-6">Soyez le premier à partager une expérience !</p>
                     <button class="btn" onclick="window.location.href='share.php'">
-                        <i class="fas fa-plus mr-2"></i> Share Experience
+                        <i class="fas fa-plus mr-2"></i> Partager une Expérience
                     </button>
                 </div>
             <?php else: ?>
@@ -201,7 +213,7 @@ $pending_count = $result['pending_count'] ?? 0;
                                     if (!empty($experience['last_name'])) {
                                         $name .= ' ' . $experience['last_name'];
                                     }
-                                    echo htmlspecialchars($name ?: 'Unknown User');
+                                    echo htmlspecialchars($name ?: 'Utilisateur Inconnu');
                                     ?>
                                 </div>
                                 <div class="text-sm text-text-secondary">
@@ -230,15 +242,15 @@ $pending_count = $result['pending_count'] ?? 0;
                         <div class="post-actions">
                             <button class="action-btn like-btn" data-id="<?php echo $experience['id']; ?>">
                                 <i class="fas fa-thumbs-up"></i>
-                                <span><?php echo $experience['likes_count'] ?? 0; ?> likes</span>
+                                <span><?php echo $experience['likes_count'] ?? 0; ?> j'aimes</span>
                             </button>
                             <button class="action-btn">
                                 <i class="fas fa-comment"></i>
-                                <span><?php echo $experience['comments_count'] ?? 0; ?> comments</span>
+                                <span><?php echo $experience['comments_count'] ?? 0; ?> commentaires</span>
                             </button>
                             <button class="action-btn ml-auto" onclick="window.location.href='view-experience.php?id=<?php echo $experience['id']; ?>'">
                                 <i class="fas fa-eye"></i>
-                                <span>View Details</span>
+                                <span>Voir les Détails</span>
                             </button>
                         </div>
                     </div>
@@ -248,7 +260,7 @@ $pending_count = $result['pending_count'] ?? 0;
         
         <div class="glass-card text-center">
             <a href="my-experiences.php" class="btn btn-outline">
-                <i class="fas fa-history mr-2"></i> View All Your Experiences
+                <i class="fas fa-history mr-2"></i> Voir Toutes Vos Expériences
             </a>
         </div>
 

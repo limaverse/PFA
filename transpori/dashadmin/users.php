@@ -20,10 +20,10 @@ if (isset($_GET['verify'])) {
         $stmt = $conn->prepare("UPDATE members SET is_verified = TRUE WHERE id = :id");
         $stmt->execute([':id' => $user_id]);
         
-        $_SESSION['message'] = "User verified successfully";
+        $_SESSION['message'] = "Utilisateur vérifié avec succès";
         $_SESSION['message_type'] = "success";
     } catch(Exception $e) {
-        $_SESSION['message'] = "Error verifying user: " . $e->getMessage();
+        $_SESSION['message'] = "Erreur lors de la vérification de l'utilisateur : " . $e->getMessage();
         $_SESSION['message_type'] = "error";
     }
     
@@ -46,12 +46,12 @@ if (isset($_GET['toggle_status'])) {
             $stmt = $conn->prepare("UPDATE members SET is_active = :status WHERE id = :id");
             $stmt->execute([':status' => $new_status, ':id' => $user_id]);
             
-            $status_text = $new_status ? "activated" : "deactivated";
-            $_SESSION['message'] = "User $status_text successfully";
+            $status_text = $new_status ? "activé" : "désactivé";
+            $_SESSION['message'] = "Utilisateur $status_text avec succès";
             $_SESSION['message_type'] = "success";
         }
     } catch(Exception $e) {
-        $_SESSION['message'] = "Error updating user status: " . $e->getMessage();
+        $_SESSION['message'] = "Erreur lors de la mise à jour du statut de l'utilisateur : " . $e->getMessage();
         $_SESSION['message_type'] = "error";
     }
     
@@ -67,10 +67,10 @@ if (isset($_GET['delete'])) {
         $stmt = $conn->prepare("DELETE FROM members WHERE id = :id");
         $stmt->execute([':id' => $user_id]);
         
-        $_SESSION['message'] = "User deleted successfully";
+        $_SESSION['message'] = "Utilisateur supprimé avec succès";
         $_SESSION['message_type'] = "success";
     } catch(Exception $e) {
-        $_SESSION['message'] = "Error deleting user: " . $e->getMessage();
+        $_SESSION['message'] = "Erreur lors de la suppression de l'utilisateur : " . $e->getMessage();
         $_SESSION['message_type'] = "error";
     }
     
@@ -114,11 +114,11 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management | Transpori Admin</title>
+    <title>Gestion des Utilisateurs | Transpori Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="dashcss.css">
+    <link rel="stylesheet" href="dashcss.css?v=<?php echo time(); ?>">
 </head>
 <body>
     
@@ -128,77 +128,18 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </button>
 
     <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar">
-        <a href="dashboard.php" class="sidebar-logo">
-            <i class="fas fa-shield-alt"></i>
-            Admin Control Panel
-        </a>
-        
-        <nav class="sidebar-nav flex-grow">
-            
-            <a href="dashboard.php" class="" data-page="dashboard">
-                <i class="fas fa-chart-line w-5"></i> Dashboard
-            </a>
-
-            <!-- System Management -->
-            <div class="sidebar-section-title">System Management</div>
-            <a href="users.php" class="active" data-page="users">
-                <i class="fas fa-users-cog w-5"></i> User Management
-            </a>
-            <a href="system_admin.php" data-page="system-admin">
-                <i class="fas fa-cogs w-5"></i> System Administration
-            </a>
-            
-            <!-- Content & Reports -->
-            <div class="sidebar-section-title">Content & Safety</div>
-            <a href="reports.php" data-page="reports">
-                <i class="fas fa-exclamation-triangle w-5"></i> Report Management
-            </a>
-            <a href="moderation.php" data-page="moderation">
-                <i class="fas fa-th-list w-5"></i> Content Moderation
-            </a>
-            <a href="content_creation.php" data-page="content-creation">
-                <i class="fas fa-pen-fancy w-5"></i> Content Creation
-            </a>
-            <a href="categories.php" data-page="categories">
-                <i class="fas fa-tags w-5"></i> Categories Management
-            </a>
-
-            <!-- Public Services -->
-            <div class="sidebar-section-title">Public Services</div>
-            <a href="emergency_contacts.php" data-page="emergency-contacts">
-                <i class="fas fa-headset w-5"></i> Emergency Contacts
-            </a>
-            <a href="events.php" data-page="events">
-                <i class="fas fa-calendar-alt w-5"></i> Events Management
-            </a>
-
-            <!-- Analytics -->
-            <div class="sidebar-section-title">Analytics</div>
-            <a href="stats.php" data-page="stats">
-                <i class="fas fa-chart-bar w-5"></i> Statistics & Analytics
-            </a>
-            
-        </nav>
-        
-        <!-- Logout Button -->
-        <div class="mt-auto pt-4 border-t border-white/10">
-            <a href="../auth.php?logout=true" class="sidebar-nav-item text-red-400 hover:text-red-300">
-                <i class="fas fa-sign-out-alt w-5"></i> Logout
-            </a>
-        </div>
-    </aside>
+    <?php include 'sidebar.php'; ?>
 
     <!-- Main Content Area -->
     <main class="main-content">
         
         <!-- Header -->
         <div class="dashboard-header">
-            <h1 class="text-3xl font-extrabold">User Management</h1>
+            <h1 class="text-3xl font-extrabold">Gestion des Utilisateurs</h1>
             <div class="flex items-center gap-4">
-                <span class="text-white/70"><?php echo count($users); ?> users</span>
+                <span class="text-white/70"><?php echo count($users); ?> utilisateurs</span>
                 <a href="?export=csv" class="btn btn-sm">
-                    <i class="fas fa-download mr-2"></i> Export
+                    <i class="fas fa-download mr-2"></i> Exporter
                 </a>
             </div>
         </div>
@@ -223,23 +164,23 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="glass-card p-6 mb-6">
             <form method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-white/70 mb-2">Search</label>
+                    <label class="block text-sm font-medium text-white/70 mb-2">Rechercher</label>
                     <input type="text" name="search" value="<?php echo htmlspecialchars($search); ?>" 
-                           class="admin-input" placeholder="Search users...">
+                           class="admin-input" placeholder="Rechercher des utilisateurs...">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-white/70 mb-2">Filter</label>
+                    <label class="block text-sm font-medium text-white/70 mb-2">Filtrer</label>
                     <select name="status" class="admin-select">
-                        <option value="">All Users</option>
-                        <option value="active" <?php echo $status_filter == 'active' ? 'selected' : ''; ?>>Active</option>
-                        <option value="inactive" <?php echo $status_filter == 'inactive' ? 'selected' : ''; ?>>Inactive</option>
-                        <option value="verified" <?php echo $status_filter == 'verified' ? 'selected' : ''; ?>>Verified</option>
-                        <option value="unverified" <?php echo $status_filter == 'unverified' ? 'selected' : ''; ?>>Unverified</option>
+                        <option value="">Tous les Utilisateurs</option>
+                        <option value="active" <?php echo $status_filter == 'active' ? 'selected' : ''; ?>>Actif</option>
+                        <option value="inactive" <?php echo $status_filter == 'inactive' ? 'selected' : ''; ?>>Inactif</option>
+                        <option value="verified" <?php echo $status_filter == 'verified' ? 'selected' : ''; ?>>Vérifié</option>
+                        <option value="unverified" <?php echo $status_filter == 'unverified' ? 'selected' : ''; ?>>Non vérifié</option>
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
-                    <button type="submit" class="btn flex-1">Filter</button>
-                    <a href="users.php" class="btn btn-outline">Clear</a>
+                    <button type="submit" class="btn flex-1">Filtrer</button>
+                    <a href="users.php" class="btn btn-outline">Effacer</a>
                 </div>
             </form>
         </div>
@@ -253,15 +194,15 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="grid grid-cols-3 gap-4 mb-6">
             <div class="glass-card p-4 text-center">
                 <div class="text-2xl font-bold text-green-500 mb-1"><?php echo $active_count; ?></div>
-                <div class="text-sm text-white/70">Active Users</div>
+                <div class="text-sm text-white/70">Utilisateurs Actifs</div>
             </div>
             <div class="glass-card p-4 text-center">
                 <div class="text-2xl font-bold text-blue-500 mb-1"><?php echo $verified_count; ?></div>
-                <div class="text-sm text-white/70">Verified</div>
+                <div class="text-sm text-white/70">Vérifié</div>
             </div>
             <div class="glass-card p-4 text-center">
                 <div class="text-2xl font-bold text-primary mb-1"><?php echo $total_count; ?></div>
-                <div class="text-sm text-white/70">Total Users</div>
+                <div class="text-sm text-white/70">Utilisateurs Total</div>
             </div>
         </div>
 
@@ -272,11 +213,11 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Name</th>
+                            <th>Nom</th>
                             <th>Email</th>
-                            <th>Joined</th>
-                            <th>Status</th>
-                            <th>Verified</th>
+                            <th>Rejoint le</th>
+                            <th>Statut</th>
+                            <th>Vérifié</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -292,16 +233,16 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <td><?php echo date('M d, Y', strtotime($user['created_at'])); ?></td>
                             <td>
                                 <?php if($user['is_active']): ?>
-                                <span class="status-badge status-active">Active</span>
+                                <span class="status-badge status-active">Actif</span>
                                 <?php else: ?>
-                                <span class="status-badge status-inactive">Inactive</span>
+                                <span class="status-badge status-inactive">Inactif</span>
                                 <?php endif; ?>
                             </td>
                             <td>
                                 <?php if($user['is_verified']): ?>
-                                <span class="status-badge status-verified">Verified</span>
+                                <span class="status-badge status-verified">Vérifié</span>
                                 <?php else: ?>
-                                <span class="status-badge status-unverified">Unverified</span>
+                                <span class="status-badge status-unverified">Non vérifié</span>
                                 <?php endif; ?>
                             </td>
                             <td>
@@ -309,27 +250,27 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <?php if(!$user['is_verified']): ?>
                                     <a href="users.php?verify=<?php echo $user['id']; ?>" 
                                        class="text-success hover:text-green-400" 
-                                       title="Verify">
+                                       title="Vérifier">
                                         <i class="fas fa-check-circle"></i>
                                     </a>
                                     <?php endif; ?>
                                     
                                     <a href="users.php?toggle_status=1&user_id=<?php echo $user['id']; ?>"
                                        class="text-primary hover:text-primary-dark"
-                                       title="<?php echo $user['is_active'] ? 'Deactivate' : 'Activate'; ?>">
+                                       title="<?php echo $user['is_active'] ? 'Désactiver' : 'Activer'; ?>">
                                         <i class="fas fa-power-off"></i>
                                     </a>
                                     
                                     <a href="users.php?delete=1&user_id=<?php echo $user['id']; ?>" 
-                                       onclick="return confirm('Delete user <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name']); ?>?')"
+                                       onclick="return confirm('Supprimer l\'utilisateur <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name']); ?> ?')"
                                        class="text-red-500 hover:text-red-700"
-                                       title="Delete">
+                                       title="Supprimer">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                     
                                     <button onclick="showUserDetails(<?php echo $user['id']; ?>)"
                                             class="text-blue-400 hover:text-blue-300"
-                                            title="View Details">
+                                            title="Voir Détails">
                                         <i class="fas fa-eye"></i>
                                     </button>
                                 </div>
@@ -341,7 +282,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <tr>
                             <td colspan="7" class="text-center py-8 text-white/50">
                                 <i class="fas fa-users text-3xl mb-2"></i>
-                                <div>No users found</div>
+                                <div>Aucun utilisateur trouvé</div>
                             </td>
                         </tr>
                         <?php endif; ?>
@@ -356,7 +297,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div id="user-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div class="glass-card max-w-2xl w-full">
             <div class="flex justify-between items-center mb-6">
-                <h3 class="text-xl font-bold text-primary" id="user-modal-title">User Details</h3>
+                <h3 class="text-xl font-bold text-primary" id="user-modal-title">Détails de l'Utilisateur</h3>
                 <button onclick="closeUserModal()" class="text-white/80 hover:text-white">
                     <i class="fas fa-times text-2xl"></i>
                 </button>
@@ -375,46 +316,58 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     
     function showUserDetails(userId) {
-        // In a real app, you would fetch user details via AJAX
-        document.getElementById('user-modal-title').textContent = `User #${userId} Details`;
-        document.getElementById('user-modal-body').innerHTML = `
-            <div class="space-y-4">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center">
-                        <i class="fas fa-user text-2xl text-primary"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-bold">User Name</h4>
-                        <p class="text-white/70">user@example.com</p>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-white/5 p-3 rounded">
-                        <div class="text-sm text-white/50">Member Since</div>
-                        <div class="font-semibold"><?php echo date('M d, Y'); ?></div>
-                    </div>
-                    <div class="bg-white/5 p-3 rounded">
-                        <div class="text-sm text-white/50">Reports Submitted</div>
-                        <div class="font-semibold">5</div>
-                    </div>
-                    <div class="bg-white/5 p-3 rounded">
-                        <div class="text-sm text-white/50">Experiences Shared</div>
-                        <div class="font-semibold">3</div>
-                    </div>
-                    <div class="bg-white/5 p-3 rounded">
-                        <div class="text-sm text-white/50">Last Active</div>
-                        <div class="font-semibold">Today</div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
-                    <button onclick="closeUserModal()" class="btn btn-outline">Close</button>
-                    <button class="btn bg-primary">Reset Password</button>
-                </div>
-            </div>
-        `;
-        document.getElementById('user-modal').style.display = 'flex';
+        fetch(`../dashuser/ajax/get_user.php?id=${userId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const user = data.user;
+                    document.getElementById('user-modal-title').textContent = `${user.first_name} ${user.last_name} (#${user.id})`;
+                    
+                    document.getElementById('user-modal-body').innerHTML = `
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-2xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold">${user.first_name} ${user.last_name}</h4>
+                                    <p class="text-white/70">${user.email}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-3 rounded">
+                                    <div class="text-sm text-white/50">Membre Depuis</div>
+                                    <div class="font-semibold">${new Date(user.created_at).toLocaleDateString()}</div>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded">
+                                    <div class="text-sm text-white/50">Rapports Soumis</div>
+                                    <div class="font-semibold">${user.report_count}</div>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded">
+                                    <div class="text-sm text-white/50">Expériences Partagées</div>
+                                    <div class="font-semibold">${user.experience_count}</div>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded">
+                                    <div class="text-sm text-white/50">Statut</div>
+                                    <div class="font-semibold">${user.is_active ? 'Actif' : 'Désactivé'}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+                                <button onclick="closeUserModal()" class="btn btn-outline">Fermer</button>
+                                <a href="users.php?toggle_status=1&user_id=${user.id}" class="btn bg-primary">
+                                    ${user.is_active ? 'Désactiver l\'Utilisateur' : 'Activer l\'Utilisateur'}
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('user-modal').style.display = 'flex';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(err => alert('Network error: ' + err));
     }
     
     function closeUserModal() {
