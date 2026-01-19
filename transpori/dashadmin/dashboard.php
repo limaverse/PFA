@@ -16,20 +16,32 @@ require_once __DIR__ . '/../dashuser/database.php';
 
 // Fetch data for dashboard
 try {
-    $reports_count = (int)$conn->query("SELECT COUNT(*) FROM reports")->fetchColumn();
-    $pending_reports = (int)$conn->query("SELECT COUNT(*) FROM reports WHERE status = 'pending'")->fetchColumn();
-    $active_users = (int)$conn->query("SELECT COUNT(*) FROM members WHERE is_active = TRUE")->fetchColumn();
-    $user_posts = (int)$conn->query("SELECT COUNT(*) FROM experiences")->fetchColumn();
-    $pending_experiences_count = (int)$conn->query("SELECT COUNT(*) FROM experiences WHERE status = 'pending'")->fetchColumn();
+    $total_users = (int)$conn->query("SELECT COUNT(*) FROM members")->fetchColumn();
+    $total_posts = (int)$conn->query("SELECT (SELECT COUNT(*) FROM experiences) + (SELECT COUNT(*) FROM articles)")->fetchColumn();
+    $pending_experiences_count = (int)$conn->query("SELECT COUNT(*) FROM experiences WHERE moderation_status = 'pending'")->fetchColumn();
+    $pending_articles_count = (int)$conn->query("SELECT COUNT(*) FROM articles WHERE status = 'pending_review'")->fetchColumn();
 
-    $recent_reports = $conn->query("SELECT * FROM reports ORDER BY created_at DESC LIMIT 5")->fetchAll(PDO::FETCH_ASSOC);
-    $unverified_users = $conn->query("SELECT * FROM members WHERE is_verified = FALSE LIMIT 10")->fetchAll(PDO::FETCH_ASSOC);
-    $categories = $conn->query("SELECT * FROM categories ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
-    $emergency_contacts = $conn->query("SELECT * FROM emergency_contacts ORDER BY category, name")->fetchAll(PDO::FETCH_ASSOC);
-    $users_by_status = $conn->query("SELECT status, COUNT(*) as count FROM members GROUP BY status")->fetchAll(PDO::FETCH_ASSOC);
+    // Pending Items for listing
+    $pending_experiences = $conn->query("
+        SELECT e.*, m.first_name, m.last_name, c.name as category_name 
+        FROM experiences e 
+        JOIN members m ON e.member_id = m.id 
+        LEFT JOIN categories c ON e.category_id = c.id 
+        WHERE e.moderation_status = 'pending' 
+        ORDER BY e.created_at ASC
+    ")->fetchAll(PDO::FETCH_ASSOC);
+
+    $pending_articles = $conn->query("
+        SELECT a.*, c.name as category_name 
+        FROM articles a 
+        LEFT JOIN categories c ON a.category_id = c.id 
+        WHERE a.status = 'pending_review' 
+        ORDER BY a.created_at ASC
+    ")->fetchAll(PDO::FETCH_ASSOC);
+
 } catch (Exception $e) {
-    $reports_count = $pending_reports = $active_users = $user_posts = $pending_experiences_count = 0;
-    $recent_reports = $unverified_users = $categories = $emergency_contacts = $users_by_status = [];
+    $total_users = $total_posts = $pending_experiences_count = $pending_articles_count = 0;
+    $pending_experiences = $pending_articles = [];
 }
 ?>
 
@@ -38,13 +50,13 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | Admin Dashboard</title>
+    <title>Transpori | Tableau de Bord Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Link to external CSS -->
-    <link rel="stylesheet" href="dashcss.css">
+    <link rel="stylesheet" href="dashcss.css?v=<?php echo time(); ?>">
 </head>
 <body>
     
@@ -54,79 +66,20 @@ try {
     </button>
 
     <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar">
-        <a href="dashboard.php" class="sidebar-logo">
-            <i class="fas fa-shield-alt"></i>
-            Admin Control Panel
-        </a>
-        
-        <nav class="sidebar-nav flex-grow">
-            
-            <a href="dashboard.php" class="active" data-page="dashboard">
-                <i class="fas fa-chart-line w-5"></i> Dashboard
-            </a>
-
-            <!-- System Management -->
-            <div class="sidebar-section-title">System Management</div>
-            <a href="users.php" data-page="users">
-                <i class="fas fa-users-cog w-5"></i> User Management
-            </a>
-            <a href="system_admin.php" data-page="system-admin">
-                <i class="fas fa-cogs w-5"></i> System Administration
-            </a>
-            
-            <!-- Content & Reports -->
-            <div class="sidebar-section-title">Content & Safety</div>
-            <a href="reports.php" data-page="reports">
-                <i class="fas fa-exclamation-triangle w-5"></i> Report Management
-            </a>
-            <a href="moderation.php" data-page="moderation">
-                <i class="fas fa-th-list w-5"></i> Content Moderation
-            </a>
-            <a href="content_creation.php" data-page="content-creation">
-                <i class="fas fa-pen-fancy w-5"></i> Content Creation
-            </a>
-            <a href="categories.php" data-page="categories">
-                <i class="fas fa-tags w-5"></i> Categories Management
-            </a>
-
-            <!-- Public Services -->
-            <div class="sidebar-section-title">Public Services</div>
-            <a href="emergency_contacts.php" data-page="emergency-contacts">
-                <i class="fas fa-headset w-5"></i> Emergency Contacts
-            </a>
-            <a href="events.php" data-page="events">
-                <i class="fas fa-calendar-alt w-5"></i> Events Management
-            </a>
-
-            <!-- Analytics -->
-            <div class="sidebar-section-title">Analytics</div>
-            <a href="stats.php" data-page="stats">
-                <a href="moderation.php" data-page="moderation">
-                <i class="fas fa-chart-bar w-5"></i> Statistics & Analytics
-            </a>
-            
-        </nav>
-        
-        <!-- Logout Button -->
-        <div class="mt-auto pt-4 border-t border-white/10">
-            <a href="../auth.php?logout=true" class="sidebar-nav-item text-red-400 hover:text-red-300">
-                <i class="fas fa-sign-out-alt w-5"></i> Logout
-            </a>
-        </div>
-    </aside>
+    <!-- Sidebar Navigation -->
+    <?php include 'sidebar.php'; ?>
 
     <!-- Main Content Area -->
     <main class="main-content">
         
         <!-- Dashboard Header -->
         <div class="dashboard-header">
-            <h1 class="text-3xl font-extrabold">Welcome back, Admin!</h1>
+            <h1 class="text-3xl font-extrabold">Bon retour, Admin !</h1>
             <div class="relative">
                 <button id="profile-menu-btn" class="flex items-center gap-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
                     <img src="https://placehold.co/40x40/8b5cf6/ffffff?text=AD" alt="Admin" class="w-10 h-10 rounded-full border-2 border-secondary">
                     <span class="hidden sm:inline font-semibold">
-                        <?php echo isset($_SESSION['admin_name']) ? htmlspecialchars($_SESSION['admin_name']) : 'Administrator'; ?>
+                        <?php echo isset($_SESSION['admin_name']) ? htmlspecialchars($_SESSION['admin_name']) : 'Administrateur'; ?>
                     </span>
                 </button>
             </div>
@@ -136,97 +89,102 @@ try {
         <div class="stats-grid mb-8">
             <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold">Total Reports</h3>
-                    <i class="fas fa-exclamation-triangle text-2xl text-orange-400"></i>
+                    <h3 class="text-lg font-semibold">Utilisateurs Total</h3>
+                    <i class="fas fa-users text-2xl text-blue-400"></i>
                 </div>
-                <p class="text-3xl font-bold mb-2"><?php echo $reports_count; ?></p>
-                <p class="text-sm opacity-80">Safety incidents reported</p>
+                <p class="text-3xl font-bold mb-2"><?php echo $total_users; ?></p>
+                <p class="text-sm opacity-80">Membres de la communauté inscrits</p>
             </div>
             
             <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold">Pending Reports</h3>
-                    <i class="fas fa-clock text-2xl text-yellow-400"></i>
+                    <h3 class="text-lg font-semibold">Total Publications</h3>
+                    <i class="fas fa-file-alt text-2xl text-purple-400"></i>
                 </div>
-                <p class="text-3xl font-bold mb-2"><?php echo $pending_reports; ?></p>
-                <p class="text-sm opacity-80">Awaiting review</p>
+                <p class="text-3xl font-bold mb-2"><?php echo $total_posts; ?></p>
+                <p class="text-sm opacity-80">Expériences et articles</p>
             </div>
-            <div class="glass-card p-6">
+
+            <div class="glass-card p-6 border-l-4 border-yellow-500">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold">Pending Experiences</h3>
-                    <i class="fas fa-clock text-2xl text-yellow-400"></i>
+                    <h3 class="text-lg font-semibold">Éléments en Attente</h3>
+                    <i class="fas fa-clock text-2xl text-yellow-500"></i>
                 </div>
-                <p class="text-3xl font-bold mb-2"><?php echo $pending_experiences_count; ?></p>
-                <p class="text-sm opacity-80">Awaiting moderation</p>
-                <a href="moderation.php" class="btn btn-sm mt-4 w-full">Review Now</a>
-            </div>
-            <div class="glass-card p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold">Active Users</h3>
-                    <i class="fas fa-users text-2xl text-green-400"></i>
-                </div>
-                <p class="text-3xl font-bold mb-2"><?php echo $active_users; ?></p>
-                <p class="text-sm opacity-80">Registered members</p>
-            </div>
-            <div class="glass-card p-6">
-    <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-semibold">Pending Experiences</h3>
-        <i class="fas fa-clock text-2xl text-yellow-400"></i>
-    </div>
-    <p class="text-3xl font-bold mb-2"><?php echo $pending_experiences_count; ?></p>
-    <p class="text-sm opacity-80">Awaiting moderation</p>
-    <a href="moderation.php" class="btn btn-sm mt-4 w-full">Review Now</a>
-</div>
-            <div class="glass-card p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold">User Posts</h3>
-                    <i class="fas fa-comments text-2xl text-blue-400"></i>
-                </div>
-                <p class="text-3xl font-bold mb-2"><?php echo $user_posts; ?></p>
-                <p class="text-sm opacity-80">Experiences shared</p>
+                <p class="text-3xl font-bold mb-2"><?php echo ($pending_experiences_count + $pending_articles_count); ?></p>
+                <p class="text-sm opacity-80">Nécessitant une modération</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Recent Reports -->
+        <!-- Pending Items Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Pending Experiences -->
             <div class="glass-card">
-                <h2 class="text-xl font-bold text-primary mb-4">Recent Reports</h2>
-                <div class="space-y-3">
-                    <?php foreach(array_slice($recent_reports, 0, 5) as $report): ?>
-                    <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                        <div>
-                            <div class="font-semibold"><?php echo htmlspecialchars($report['type']); ?></div>
-                            <div class="text-sm text-white/70"><?php echo htmlspecialchars($report['location']); ?></div>
-                        </div>
-                        <span class="status-badge status-<?php echo $report['status']; ?>">
-                            <?php echo ucfirst($report['status']); ?>
-                        </span>
-                    </div>
-                    <?php endforeach; ?>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold">Expériences en Attente (<?php echo count($pending_experiences); ?>)</h2>
+                    <a href="moderation.php" class="text-primary hover:underline text-sm">Voir Tout</a>
                 </div>
-                <a href="reports.php" class="btn btn-outline w-full mt-4">View All Reports</a>
+                <div class="space-y-4">
+                    <?php if (!empty($pending_experiences)): ?>
+                        <?php foreach ($pending_experiences as $exp): ?>
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold"><?php echo htmlspecialchars($exp['title']); ?></h3>
+                                    <span class="px-2 py-1 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 uppercase">
+                                        <?php echo htmlspecialchars($exp['category_name'] ?? 'Général'); ?>
+                                    </span>
+                                </div>
+                                <p class="text-sm text-text-secondary line-clamp-2 mb-3">
+                                    <?php echo htmlspecialchars(substr(strip_tags($exp['content']), 0, 100)) . '...'; ?>
+                                </p>
+                                <div class="flex justify-between items-center text-xs opacity-60">
+                                    <span>Par <?php echo htmlspecialchars($exp['first_name'] . ' ' . $exp['last_name']); ?></span>
+                                    <span><?php echo date('M d, Y', strtotime($exp['created_at'])); ?></span>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="text-center py-8 opacity-50">
+                            <i class="fas fa-check-circle text-3xl mb-3 block"></i>
+                            <p>Aucune expérience en attente</p>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
 
-            <!-- Unverified Users -->
+            <!-- Pending Articles -->
             <div class="glass-card">
-                <h2 class="text-xl font-bold text-primary mb-4">Unverified Users</h2>
-                <div class="space-y-3">
-                    <?php foreach($unverified_users as $user): ?>
-                    <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                        <div>
-                            <div class="font-semibold"><?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name']); ?></div>
-                            <div class="text-sm text-white/70"><?php echo htmlspecialchars($user['email']); ?></div>
-                        </div>
-                        <a href="users.php?verify=<?php echo $user['id']; ?>" class="btn btn-sm bg-success hover:bg-success/80">
-                            Verify
-                        </a>
-                    </div>
-                    <?php endforeach; ?>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold">Articles en Attente (<?php echo count($pending_articles); ?>)</h2>
+                    <a href="content_creation.php" class="text-primary hover:underline text-sm">Voir Tout</a>
                 </div>
-                <a href="users.php" class="btn btn-outline w-full mt-4">Manage All Users</a>
+                <div class="space-y-4">
+                    <?php if (!empty($pending_articles)): ?>
+                        <?php foreach ($pending_articles as $art): ?>
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold"><?php echo htmlspecialchars($art['title']); ?></h3>
+                                    <span class="px-2 py-1 rounded text-[10px] font-bold bg-purple-500/20 text-purple-400 uppercase">
+                                        <?php echo htmlspecialchars($art['category_name'] ?? 'Article'); ?>
+                                    </span>
+                                </div>
+                                <p class="text-sm text-text-secondary line-clamp-2 mb-3">
+                                    <?php echo htmlspecialchars($art['excerpt'] ?? substr(strip_tags($art['content']), 0, 100) . '...'); ?>
+                                </p>
+                                <div class="flex justify-between items-center text-xs opacity-60">
+                                    <span>En Attente de Révision</span>
+                                    <span><?php echo date('M d, Y', strtotime($art['created_at'])); ?></span>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="text-center py-8 opacity-50">
+                            <i class="fas fa-check-circle text-3xl mb-3 block"></i>
+                            <p>Aucun article en attente</p>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
-
     </main>
 
     <!-- Link to external JavaScript -->

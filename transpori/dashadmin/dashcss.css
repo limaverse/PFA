@@ -1,3 +1,4 @@
+/* Global Resets */
 * {
     margin: 0;
     padding: 0;
@@ -26,7 +27,7 @@ body {
     background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
-    display: flex;
+    /* IMPORTANT: Default scrolling for body */
 }
 
 body::before {
@@ -36,7 +37,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
+    background:
         radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
@@ -53,6 +54,7 @@ body::before {
     transition: all 0.3s ease;
     position: relative;
     z-index: 10;
+    margin-bottom: 2rem;
 }
 
 .glass-card:hover {
@@ -88,21 +90,44 @@ body::before {
     margin-bottom: 1rem;
 }
 
-/* Sidebar */
+/* SIDEBAR - Original Design Restored with Fixed Positioning */
 .sidebar {
     width: 280px;
-    min-height: 100vh;
-    background: rgba(15, 23, 42, 0.8);
-    backdrop-filter: blur(20px);
-    border-right: 1px solid var(--glass-border);
+    height: 100vh;
+    /* Full viewport height */
     position: fixed;
+    /* Fix to the left */
     top: 0;
     left: 0;
-    z-index: 100;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    z-index: 1050;
     padding: 1.5rem 1rem;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    /* ENABLE SCROLLING */
     transition: transform 0.3s ease;
+}
+
+/* Custom sidebar scrollbar */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .sidebar-logo {
@@ -115,6 +140,8 @@ body::before {
     gap: 0.5rem;
     margin-bottom: 2.5rem;
     padding: 0 1rem;
+    flex-shrink: 0;
+    /* Don't shrink logo */
 }
 
 .sidebar-section-title {
@@ -126,6 +153,12 @@ body::before {
     margin-top: 1rem;
     margin-bottom: 0.25rem;
     text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    /* Push logout to bottom if space permits */
 }
 
 .sidebar-nav a {
@@ -139,6 +172,7 @@ body::before {
     font-weight: 500;
     text-decoration: none;
     transition: all 0.3s ease;
+    flex-shrink: 0;
 }
 
 .sidebar-nav a:hover,
@@ -153,17 +187,21 @@ body::before {
     padding-left: 0.75rem;
 }
 
-/* Main Content */
+/* Main Content Wrapper */
 .main-content {
     flex-grow: 1;
     margin-left: 280px;
+    /* Offset for sidebar */
     padding: 2rem;
     position: relative;
     z-index: 1;
+    min-height: 100vh;
 }
 
 /* Form elements */
-.admin-input, .admin-select, .admin-textarea {
+.admin-input,
+.admin-select,
+.admin-textarea {
     width: 100%;
     padding: 0.75rem;
     margin-top: 0.5rem;
@@ -173,7 +211,10 @@ body::before {
     color: white;
     transition: all 0.2s;
 }
-.admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
     outline: none;
     border-color: #3b82f6;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
@@ -236,7 +277,8 @@ body::before {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.glass-table th, .glass-table td {
+.glass-table th,
+.glass-table td {
     padding: 1rem 1.5rem;
     text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -275,29 +317,70 @@ body::before {
     text-transform: uppercase;
 }
 
-.status-pending { background-color: #f59e0b; color: white; }
-.status-accepted { background-color: #10b981; color: white; }
-.status-refused { background-color: #ef4444; color: white; }
-.status-resolved { background-color: #3b82f6; color: white; }
-.status-active { background-color: #10b981; color: white; }
-.status-inactive { background-color: #6b7280; color: white; }
-.status-verified { background-color: #8b5cf6; color: white; }
-.status-unverified { background-color: #f97316; color: white; }
-.status-enabled { background-color: #10b981; color: white; }
-.status-disabled { background-color: #6b7280; color: white; }
+.status-pending {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.status-accepted {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-refused {
+    background-color: #ef4444;
+    color: white;
+}
+
+.status-resolved {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.status-active {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-inactive {
+    background-color: #6b7280;
+    color: white;
+}
+
+.status-verified {
+    background-color: #8b5cf6;
+    color: white;
+}
+
+.status-unverified {
+    background-color: #f97316;
+    color: white;
+}
+
+.status-enabled {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-disabled {
+    background-color: #6b7280;
+    color: white;
+}
 
 /* Responsive Design */
 .sidebar-toggle {
     position: fixed;
     top: 1rem;
     left: 1rem;
-    z-index: 101;
+    z-index: 1001;
+    /* Above EVERYTHING */
     display: none;
     background: var(--primary);
     color: var(--text);
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
     cursor: pointer;
+    border: none;
 }
 
 @media (max-width: 1024px) {
@@ -305,13 +388,19 @@ body::before {
         transform: translateX(-100%);
         transition: transform 0.3s ease;
     }
-    
+
     .sidebar.active {
         transform: translateX(0);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
     }
-    
+
     .sidebar-toggle {
         display: block !important;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding-top: 5rem;
     }
 }
 
@@ -321,11 +410,11 @@ body::before {
         align-items: flex-start;
         gap: 1rem;
     }
-    
+
     .stats-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .glass-table {
         display: block;
         overflow-x: auto;
@@ -334,10 +423,12 @@ body::before {
 
 /* Print styles */
 @media print {
-    .sidebar, .sidebar-toggle {
+
+    .sidebar,
+    .sidebar-toggle {
         display: none !important;
     }
-    
+
     .main-content {
         margin-left: 0 !important;
         width: 100% !important;

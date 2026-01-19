@@ -32,7 +32,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
+    background:
         radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
@@ -150,7 +150,7 @@ header {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
     transition: left 0.5s ease;
 }
 
@@ -259,6 +259,16 @@ header {
     flex-wrap: wrap;
 }
 
+/* Utilities */
+.mb-12 {
+    margin-bottom: 3rem;
+}
+
+.mt-16 {
+    margin-top: 4rem;
+}
+
+
 /* ========== SECTIONS ========== */
 .section-title {
     text-align: center;
@@ -294,12 +304,14 @@ header {
 }
 
 .emergency-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
 }
 
 .emergency-card {
+    flex: 0 1 280px;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -320,6 +332,15 @@ header {
     background: rgba(255, 255, 255, 0.15);
     box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
 }
+
+.transport-info-card .emergency-icon {
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+}
+
+.transport-info-card:hover {
+    box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+}
+
 
 .emergency-icon {
     width: 60px;
@@ -668,6 +689,7 @@ footer {
 
 /* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 768px) {
+
     .nav-links,
     .auth-buttons {
         display: none;
@@ -691,22 +713,22 @@ footer {
         gap: 0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
-    
+
     .nav-links.mobile-active li {
         width: 100%;
     }
-    
+
     .nav-links.mobile-active .nav-link {
         display: block;
         padding: 1rem;
         border-radius: 8px;
         margin-bottom: 0.5rem;
     }
-    
+
     .nav-links.mobile-active .nav-link:hover {
         background: rgba(255, 255, 255, 0.1);
     }
-    
+
     .auth-buttons.mobile-active {
         display: flex;
         position: absolute;

@@ -47,10 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    header('Location: /PFA/transpori/dashuser/index.php');
 exit();
                 } else {
-                    $error_message = "Invalid email or password";
+                    $error_message = "Email ou mot de passe invalide";
                 }
             } catch (PDOException $e) {
-                $error_message = "Login error: " . $e->getMessage();
+                $error_message = "Erreur de connexion : " . $e->getMessage();
             }
             
         } elseif ($_POST['action'] === 'signup') {
@@ -64,11 +64,11 @@ exit();
             
             // Validation
             if (empty($first_name) || empty($last_name) || empty($email) || empty($password)) {
-                $error_message = "All fields are required";
+                $error_message = "Tous les champs sont requis";
             } elseif ($password !== $confirm_password) {
-                $error_message = "Passwords do not match";
+                $error_message = "Les mots de passe ne correspondent pas";
             } elseif (strlen($password) < 6) {
-                $error_message = "Password must be at least 6 characters";
+                $error_message = "Le mot de passe doit contenir au moins 6 caractères";
             } else {
                 try {
                     // Check if email already exists
@@ -76,7 +76,7 @@ exit();
                     $stmt->execute([$email]);
                     
                     if ($stmt->rowCount() > 0) {
-                        $error_message = "Email already registered";
+                        $error_message = "Email déjà enregistré";
                     } else {
                         // Create new user
                         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
@@ -103,13 +103,13 @@ exit();
                         $_SESSION['user_email'] = $email;
                         $_SESSION['user_name'] = $first_name . ' ' . $last_name;
                         
-                        $success_message = "Account created successfully!";
+                        $success_message = "Compte créé avec succès !";
                         
                         // Redirect after 2 seconds
                         header("refresh:2;url=../dashuser/index.php");
                     }
                 } catch (PDOException $e) {
-                    $error_message = "Signup error: " . $e->getMessage();
+                    $error_message = "Erreur d'inscription : " . $e->getMessage();
                 }
             }
         }
@@ -124,7 +124,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | Authentication</title>
+    <title>Transpori | Authentification</title>
     <link rel="stylesheet" href="css/css.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -146,7 +146,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                     <i class="fas fa-shield-alt"></i>
                     <span>Transpori</span>
                 </div>
-                <p class="tagline">Safe Transportation for Everyone</p>
+                <p class="tagline">Des Transports Sûrs pour Tous</p>
             </div>
 
             <!-- Error/Success Messages -->
@@ -161,14 +161,14 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="alert alert-success">
                     <i class="fas fa-check-circle"></i>
                     <?php echo htmlspecialchars($success_message); ?>
-                    <p class="redirect-message">Redirecting to dashboard...</p>
+                    <p class="redirect-message">Redirection vers le tableau de bord...</p>
                 </div>
             <?php endif; ?>
 
             <!-- Toggle Buttons -->
             <div class="auth-toggle">
-                <button class="toggle-btn <?php echo $current_tab === 'login' ? 'active' : ''; ?>" data-tab="login">Login</button>
-                <button class="toggle-btn <?php echo $current_tab === 'signup' ? 'active' : ''; ?>" data-tab="signup">Sign Up</button>
+                <button class="toggle-btn <?php echo $current_tab === 'login' ? 'active' : ''; ?>" data-tab="login">Connexion</button>
+                <button class="toggle-btn <?php echo $current_tab === 'signup' ? 'active' : ''; ?>" data-tab="signup">S'inscrire</button>
             </div>
 
             <!-- Login Form -->
@@ -178,7 +178,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="loginEmail">
                         <i class="fas fa-envelope"></i>
-                        Email Address
+                        Adresse Email
                     </label>
                     <input type="email" id="loginEmail" name="email" required 
                            value="<?php echo isset($_POST['email']) && $_POST['action'] === 'login' ? htmlspecialchars($_POST['email']) : ''; ?>">
@@ -188,7 +188,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="loginPassword">
                         <i class="fas fa-lock"></i>
-                        Password
+                        Mot de Passe
                     </label>
                     <input type="password" id="loginPassword" name="password" required>
                     <div class="error-message" id="loginPasswordError"></div>
@@ -198,20 +198,20 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                     <label class="checkbox">
                         <input type="checkbox" id="rememberMe" name="remember">
                         <span class="checkmark"></span>
-                        Remember me
+                        Se souvenir de moi
                     </label>
-                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
                 </div>
 
                 <button type="submit" class="auth-submit-btn">
-                    <span class="btn-text">Login</span>
+                    <span class="btn-text">Se Connecter</span>
                     <div class="btn-loader">
                         <i class="fas fa-spinner fa-spin"></i>
                     </div>
                 </button>
 
                 <div class="social-login">
-                    <p>Or continue with</p>
+                    <p>Ou continuer avec</p>
                     <div class="social-buttons">
                         <button type="button" class="social-btn google">
                             <i class="fab fa-google"></i>
@@ -233,7 +233,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                     <div class="form-group">
                         <label for="firstName">
                             <i class="fas fa-user"></i>
-                            First Name
+                            Prénom
                         </label>
                         <input type="text" id="firstName" name="first_name" required 
                                value="<?php echo isset($_POST['first_name']) && $_POST['action'] === 'signup' ? htmlspecialchars($_POST['first_name']) : ''; ?>">
@@ -242,7 +242,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                     <div class="form-group">
                         <label for="lastName">
                             <i class="fas fa-user"></i>
-                            Last Name
+                            Nom
                         </label>
                         <input type="text" id="lastName" name="last_name" required
                                value="<?php echo isset($_POST['last_name']) && $_POST['action'] === 'signup' ? htmlspecialchars($_POST['last_name']) : ''; ?>">
@@ -253,7 +253,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="signupEmail">
                         <i class="fas fa-envelope"></i>
-                        Email Address
+                        Adresse Email
                     </label>
                     <input type="email" id="signupEmail" name="email" required
                            value="<?php echo isset($_POST['email']) && $_POST['action'] === 'signup' ? htmlspecialchars($_POST['email']) : ''; ?>">
@@ -263,7 +263,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="phone">
                         <i class="fas fa-phone"></i>
-                        Phone Number
+                        Numéro de Téléphone
                     </label>
                     <input type="tel" id="phone" name="phone" required
                            value="<?php echo isset($_POST['phone']) && $_POST['action'] === 'signup' ? htmlspecialchars($_POST['phone']) : ''; ?>">
@@ -273,14 +273,14 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="signupPassword">
                         <i class="fas fa-lock"></i>
-                        Password
+                        Mot de Passe
                     </label>
                     <input type="password" id="signupPassword" name="password" required>
                     <div class="password-strength">
                         <div class="strength-bar">
                             <div class="strength-fill" id="passwordStrength"></div>
                         </div>
-                        <span class="strength-text" id="passwordStrengthText">Weak</span>
+                        <span class="strength-text" id="passwordStrengthText">Faible</span>
                     </div>
                     <div class="error-message" id="signupPasswordError"></div>
                 </div>
@@ -288,7 +288,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                 <div class="form-group">
                     <label for="confirmPassword">
                         <i class="fas fa-lock"></i>
-                        Confirm Password
+                        Confirmer le Mot de Passe
                     </label>
                     <input type="password" id="confirmPassword" name="confirm_password" required>
                     <div class="error-message" id="confirmPasswordError"></div>
@@ -298,12 +298,12 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
                     <label class="checkbox">
                         <input type="checkbox" id="agreeTerms" name="agree_terms" required>
                         <span class="checkmark"></span>
-                        I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        J'accepte les <a href="#" class="terms-link">Conditions d'Utilisation</a> et la <a href="#" class="terms-link">Politique de Confidentialité</a>
                     </label>
                 </div>
 
                 <button type="submit" class="auth-submit-btn">
-                    <span class="btn-text">Create Account</span>
+                    <span class="btn-text">Créer un Compte</span>
                     <div class="btn-loader">
                         <i class="fas fa-spinner fa-spin"></i>
                     </div>
@@ -314,7 +314,7 @@ $current_tab = isset($_GET['tab']) && ($_GET['tab'] === 'login' || $_GET['tab'] 
             <div class="back-home">
                 <a href="../home/transpori.php" class="back-link">
                     <i class="fas fa-arrow-left"></i>
-                    Back to Home
+                    Retour à l'Accueil
                 </a>
             </div>
         </div>

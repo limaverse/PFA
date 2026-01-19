@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | Authentication</title>
+    <title>Transpori | Authentification</title>
     <link rel="stylesheet" href="../login...signup/css.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
     <div class="auth-container">
         <!-- Background Animation -->
@@ -25,13 +27,13 @@
                     <i class="fas fa-shield-alt"></i>
                     <span>Transpori</span>
                 </div>
-                <p class="tagline">Safe Transportation for Everyone</p>
+                <p class="tagline">Des Transports Sûrs pour Tous</p>
             </div>
 
             <!-- Toggle Buttons -->
             <div class="auth-toggle">
-                <button class="toggle-btn active" data-tab="login">Login</button>
-                <button class="toggle-btn" data-tab="signup">Sign Up</button>
+                <button class="toggle-btn active" data-tab="login">Connexion</button>
+                <button class="toggle-btn" data-tab="signup">S'inscrire</button>
             </div>
 
             <!-- Login Form -->
@@ -39,7 +41,7 @@
                 <div class="form-group">
                     <label for="loginEmail">
                         <i class="fas fa-envelope"></i>
-                        Email Address
+                        Adresse Email
                     </label>
                     <input type="email" id="loginEmail" name="email" required>
                     <div class="error-message" id="loginEmailError"></div>
@@ -48,7 +50,7 @@
                 <div class="form-group">
                     <label for="loginPassword">
                         <i class="fas fa-lock"></i>
-                        Password
+                        Mot de Passe
                     </label>
                     <input type="password" id="loginPassword" name="password" required>
                     <div class="error-message" id="loginPasswordError"></div>
@@ -58,20 +60,20 @@
                     <label class="checkbox">
                         <input type="checkbox" id="rememberMe">
                         <span class="checkmark"></span>
-                        Remember me
+                        Se souvenir de moi
                     </label>
-                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
                 </div>
 
                 <button type="submit" class="auth-submit-btn">
-                    <span class="btn-text">Login</span>
+                    <span class="btn-text">Se Connecter</span>
                     <div class="btn-loader">
                         <i class="fas fa-spinner fa-spin"></i>
                     </div>
                 </button>
 
                 <div class="social-login">
-                    <p>Or continue with</p>
+                    <p>Ou continuer avec</p>
                     <div class="social-buttons">
                         <button type="button" class="social-btn google">
                             <i class="fab fa-google"></i>
@@ -91,7 +93,7 @@
                     <div class="form-group">
                         <label for="firstName">
                             <i class="fas fa-user"></i>
-                            First Name
+                            Prénom
                         </label>
                         <input type="text" id="firstName" name="firstName" required>
                         <div class="error-message" id="firstNameError"></div>
@@ -99,7 +101,7 @@
                     <div class="form-group">
                         <label for="lastName">
                             <i class="fas fa-user"></i>
-                            Last Name
+                            Nom
                         </label>
                         <input type="text" id="lastName" name="lastName" required>
                         <div class="error-message" id="lastNameError"></div>
@@ -109,7 +111,7 @@
                 <div class="form-group">
                     <label for="signupEmail">
                         <i class="fas fa-envelope"></i>
-                        Email Address
+                        Adresse Email
                     </label>
                     <input type="email" id="signupEmail" name="email" required>
                     <div class="error-message" id="signupEmailError"></div>
@@ -118,7 +120,7 @@
                 <div class="form-group">
                     <label for="phone">
                         <i class="fas fa-phone"></i>
-                        Phone Number
+                        Numéro de Téléphone
                     </label>
                     <input type="tel" id="phone" name="phone" required>
                     <div class="error-message" id="phoneError"></div>
@@ -127,14 +129,14 @@
                 <div class="form-group">
                     <label for="signupPassword">
                         <i class="fas fa-lock"></i>
-                        Password
+                        Mot de Passe
                     </label>
                     <input type="password" id="signupPassword" name="password" required>
                     <div class="password-strength">
                         <div class="strength-bar">
                             <div class="strength-fill" id="passwordStrength"></div>
                         </div>
-                        <span class="strength-text" id="passwordStrengthText">Weak</span>
+                        <span class="strength-text" id="passwordStrengthText">Faible</span>
                     </div>
                     <div class="error-message" id="signupPasswordError"></div>
                 </div>
@@ -142,7 +144,7 @@
                 <div class="form-group">
                     <label for="confirmPassword">
                         <i class="fas fa-lock"></i>
-                        Confirm Password
+                        Confirmer le Mot de Passe
                     </label>
                     <input type="password" id="confirmPassword" name="confirmPassword" required>
                     <div class="error-message" id="confirmPasswordError"></div>
@@ -152,12 +154,13 @@
                     <label class="checkbox">
                         <input type="checkbox" id="agreeTerms" required>
                         <span class="checkmark"></span>
-                        I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        J'accepte les <a href="#" class="terms-link">Conditions d'Utilisation</a> et la <a href="#"
+                            class="terms-link">Politique de Confidentialité</a>
                     </label>
                 </div>
 
                 <button type="submit" class="auth-submit-btn">
-                    <span class="btn-text">Create Account</span>
+                    <span class="btn-text">Créer un Compte</span>
                     <div class="btn-loader">
                         <i class="fas fa-spinner fa-spin"></i>
                     </div>
@@ -166,9 +169,9 @@
 
             <!-- Back to Home -->
             <div class="back-home">
-<a href="file:///C:/Users/wassi/OneDrive/Desktop/transpori/home/Transpori.html" class="back-link">
-                        <i class="fas fa-arrow-left"></i>
-                    Back to Home
+                <a href="../home/Transpori.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour à l'Accueil
                 </a>
             </div>
         </div>
@@ -179,9 +182,9 @@
                 <div class="modal-icon success">
                     <i class="fas fa-check-circle"></i>
                 </div>
-                <h3 id="modalTitle">Success!</h3>
-                <p id="modalMessage">Your account has been created successfully.</p>
-                <button id="modalClose" class="modal-btn">Continue</button>
+                <h3 id="modalTitle">Succès !</h3>
+                <p id="modalMessage">Votre compte a été créé avec succès.</p>
+                <button id="modalClose" class="modal-btn">Continuer</button>
             </div>
         </div>
 
@@ -191,13 +194,14 @@
                 <div class="modal-icon error">
                     <i class="fas fa-exclamation-circle"></i>
                 </div>
-                <h3 id="errorModalTitle">Error!</h3>
-                <p id="errorModalMessage">Something went wrong. Please try again.</p>
-                <button id="errorModalClose" class="modal-btn">Try Again</button>
+                <h3 id="errorModalTitle">Erreur !</h3>
+                <p id="errorModalMessage">Une erreur s'est produite. Veuillez réessayer.</p>
+                <button id="errorModalClose" class="modal-btn">Réessayer</button>
             </div>
         </div>
     </div>
 
     <script src="../login...signup/javascript.js"></script>
 </body>
+
 </html>

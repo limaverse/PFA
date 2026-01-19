@@ -19,10 +19,10 @@ try {
         SELECT e.*, 
                c.name as category_name,
                CASE 
-                   WHEN e.status = 'pending' THEN 'Pending Review'
-                   WHEN e.status = 'approved' THEN 'Approved'
-                   WHEN e.status = 'rejected' THEN 'Rejected'
-                   ELSE 'Unknown'
+                   WHEN e.status = 'pending' THEN 'En attente de révision'
+                   WHEN e.status = 'approved' THEN 'Approuvé'
+                   WHEN e.status = 'rejected' THEN 'Rejeté'
+                   ELSE 'Inconnu'
                END as status_text,
                CASE e.status
                    WHEN 'pending' THEN 'bg-yellow-500/20 text-yellow-400'
@@ -38,7 +38,7 @@ try {
     $stmt->execute([$user_id]);
     $user_experiences = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
 } catch (PDOException $e) {
-    die("Error fetching experiences: " . htmlspecialchars($e->getMessage()));
+    die("Erreur lors de la récupération des expériences : " . htmlspecialchars($e->getMessage()));
 }
 
 // COUNT STATS
@@ -64,12 +64,12 @@ if (isset($_GET['delete'])) {
         header('Location: my-experiences.php?deleted=1');
         exit();
     } else {
-        $error_message = "Unable to delete experience.";
+        $error_message = "Impossible de supprimer l'expérience.";
     }
 }
 
 if (isset($_GET['deleted'])) {
-    $success_message = "Experience deleted successfully!";
+    $success_message = "Expérience supprimée avec succès !";
 }
 ?>
 <!DOCTYPE html>
@@ -77,7 +77,7 @@ if (isset($_GET['deleted'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transpori | My Experiences</title>
+    <title>Transpori | Mes Expériences</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -88,16 +88,34 @@ if (isset($_GET['deleted'])) {
 <header>
     <div class="container">
         <nav class="navbar">
-            <a href="index.php" class="logo">
-                <i class="fas fa-shield-alt"></i> Transpori
-            </a>
-            <div class="auth-buttons">
-                <a href="#" class="profile-btn">
-                    <div class="profile-avatar"><?php echo htmlspecialchars(substr($user_name,0,2)); ?></div>
-                    <span><?php echo htmlspecialchars(explode(' ', $user_name)[0]); ?></span>
+                <a href="/PFA/transpori/home/transpori.php" class="logo">
+                     <img src="/PFA/transpori/images/transporii.png" 
+                         alt="Transpori Logo" 
+                         class="logo-img"
+                         onmouseover="this.src='/PFA/transpori/images/tp.png'"
+                         onmouseout="this.src='/PFA/transpori/images/transporii.png'"
+                         style="height: 40px; width: auto; object-fit: contain; transition: all 0.3s ease;">
                 </a>
-                <a href="logout.php" class="btn btn-outline">Logout</a>
-            </div>
+                <ul class="nav-links">
+                    <li><a href="index.php" class="nav-link">Accueil</a></li>
+                    <li><a href="my-experiences.php" class="nav-link active" style="color: #3b82f6;">Mes Expériences</a></li>
+                    <li><a href="share.php" class="nav-link">Partager Expérience</a></li>
+                    <li><a href="events.php" class="nav-link">Événements</a></li>
+                    <li><a href="tips.php" class="nav-link">Articles</a></li>
+                    <li><a href="emergency.php" class="nav-link">Contacts d'Urgence</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="profile.php" class="profile-btn">
+                        <div class="profile-avatar">
+                            <?php echo substr($_SESSION['user_name'], 0, 2); ?>
+                        </div>
+                        <span><?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?></span>
+                    </a>
+                    <a href="logout.php" class="btn btn-outline">Déconnexion</a>
+                </div>
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
         </nav>
     </div>
 </header>
@@ -105,11 +123,11 @@ if (isset($_GET['deleted'])) {
 <main class="main-content">
     <div class="dashboard-header">
         <div>
-            <h1 class="text-3xl font-extrabold">My Experiences</h1>
-            <p class="text-text-secondary">Manage and track your shared experiences</p>
+            <h1 class="text-3xl font-extrabold">Mes Expériences</h1>
+            <p class="text-text-secondary">Gérez et suivez vos expériences partagées</p>
         </div>
         <button class="btn" onclick="window.location.href='share.php'">
-            <i class="fas fa-plus mr-2"></i> New Experience
+            <i class="fas fa-plus mr-2"></i> Nouvelle Expérience
         </button>
     </div>
 
@@ -138,15 +156,15 @@ if (isset($_GET['deleted'])) {
                 <div class="text-2xl font-bold"><?php echo $total_experiences; ?></div>
             </div>
             <div class="text-center p-4 rounded-lg bg-glass-bg border border-glass-border">
-                <div class="text-sm text-text-secondary">Approved</div>
+                <div class="text-sm text-text-secondary">Approuvé</div>
                 <div class="text-2xl font-bold"><?php echo $approved_experiences; ?></div>
             </div>
             <div class="text-center p-4 rounded-lg bg-glass-bg border border-glass-border">
-                <div class="text-sm text-text-secondary">Pending</div>
+                <div class="text-sm text-text-secondary">En attente</div>
                 <div class="text-2xl font-bold"><?php echo $pending_experiences; ?></div>
             </div>
             <div class="text-center p-4 rounded-lg bg-glass-bg border border-glass-border">
-                <div class="text-sm text-text-secondary">Rejected</div>
+                <div class="text-sm text-text-secondary">Rejeté</div>
                 <div class="text-2xl font-bold"><?php echo $rejected_experiences; ?></div>
             </div>
         </div>
@@ -155,14 +173,14 @@ if (isset($_GET['deleted'])) {
     <div class="space-y-6">
         <?php if (empty($user_experiences)): ?>
             <div class="glass-card p-6 text-center text-text-secondary">
-                You haven't shared any experiences yet. <a href="share.php" class="text-primary">Share one now</a>.
+                Vous n'avez pas encore partagé d'expériences. <a href="share.php" class="text-primary">Partagez-en une maintenant</a>.
             </div>
         <?php else: ?>
             <?php foreach ($user_experiences as $experience): ?>
                 <div class="glass-card p-4">
                     <div class="flex items-start justify-between">
                         <div>
-                            <div class="font-bold"><?php echo htmlspecialchars($experience['title'] ?? 'Untitled'); ?></div>
+                            <div class="font-bold"><?php echo htmlspecialchars($experience['title'] ?? 'Sans titre'); ?></div>
                             <div class="text-sm text-text-secondary">
                                 <?php echo date('M d, Y', strtotime($experience['created_at'] ?? 'now')); ?>
                                 <?php if (!empty($experience['category_name'])): ?> • <?php echo htmlspecialchars($experience['category_name']); ?><?php endif; ?>
@@ -183,9 +201,9 @@ if (isset($_GET['deleted'])) {
                     </div>
 
                     <div class="mt-4 flex gap-3">
-                        <a href="view-experience.php?id=<?php echo $experience['id']; ?>" class="btn btn-outline">View</a>
-                        <a href="share.php?edit=<?php echo $experience['id']; ?>" class="btn">Edit</a>
-                        <a href="?delete=<?php echo $experience['id']; ?>" class="btn btn-danger" onclick="return confirm('Delete this experience?');">Delete</a>
+                        <a href="view-experience.php?id=<?php echo $experience['id']; ?>" class="btn btn-outline">Voir</a>
+                        <a href="share.php?edit=<?php echo $experience['id']; ?>" class="btn">Modifier</a>
+                        <a href="?delete=<?php echo $experience['id']; ?>" class="btn btn-danger" onclick="return confirm('Supprimer cette expérience ?');">Supprimer</a>
                     </div>
                 </div>
             <?php endforeach; ?>
